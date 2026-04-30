@@ -1,0 +1,6 @@
+ffconcat version 1.0
+file 'c:/Users/lukas/.cursor/OakLeafDesignBuild/FirstOakLeaf.mp4'
+file 'c:/Users/lukas/.cursor/OakLeafDesignBuild/SecondOakLeaf.mp4'
+file 'c:/Users/lukas/.cursor/OakLeafDesignBuild/ThirdOakLeaf.mp4'
+file 'c:/Users/lukas/.cursor/OakLeafDesignBuild/FourthOakLeaf.mp4'
+file 'c:/Users/lukas/.cursor/OakLeafDesignBuild/FifthOakLeaf.mp4'

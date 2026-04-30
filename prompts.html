@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Animation Prompts — Oak Leaf Design Build</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-body: 'Archivo', sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --lime: #BFF549;
+      --gold: #D4A857;
+      --blue: #60a5fa;
+      --bg: #02040a;
+      --card-bg: rgba(255,255,255,0.03);
+      --card-border: rgba(255,255,255,0.07);
+      --text-secondary: #99A1AF;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    ::selection { background: var(--lime); color: #000; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--lime); }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                  linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+    .bg-orb-1 { position: fixed; top: -20%; left: -10%; width: 700px; height: 700px; background: var(--lime); border-radius: 50%; filter: blur(300px); opacity: 0.04; pointer-events: none; z-index: 0; }
+    .bg-orb-2 { position: fixed; bottom: -20%; right: -10%; width: 600px; height: 600px; background: var(--gold); border-radius: 50%; filter: blur(280px); opacity: 0.05; pointer-events: none; z-index: 0; }
+
+    canvas#confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+
+    .page { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 56px 32px 120px; }
+
+    /* ── HEADER ── */
+    .header { text-align: center; margin-bottom: 64px; }
+    .header-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px; border-radius: 980px; margin-bottom: 20px;
+      border: 1px solid rgba(191,245,73,0.25); background: rgba(191,245,73,0.05);
+      color: var(--lime); font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .header-badge svg { width: 11px; height: 11px; }
+    .header h1 {
+      font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900; letter-spacing: -0.05em; line-height: 0.92; margin-bottom: 16px;
+    }
+    .header h1 .lime { color: var(--lime); }
+    .header h1 .faded { background: linear-gradient(to right, #fff, rgba(255,255,255,0.3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .header p { color: var(--text-secondary); font-size: 15px; font-weight: 300; max-width: 500px; margin: 0 auto; line-height: 1.6; }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      display: flex; align-items: center; gap: 0; margin-bottom: 64px;
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 20px 24px; overflow-x: auto;
+    }
+    .tl-stage { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+    .tl-node {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .tl-icon {
+      width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .tl-icon.frame { background: rgba(191,245,73,0.15); border: 1px solid rgba(191,245,73,0.2); }
+    .tl-label { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; text-align: center; max-width: 56px; line-height: 1.3; }
+    .tl-arrow { display: flex; flex-direction: column; align-items: center; padding: 0 6px; flex-shrink: 0; gap: 4px; }
+    .tl-arrow-line { height: 2px; width: 40px; background: linear-gradient(to right, rgba(255,255,255,0.08), rgba(255,255,255,0.2), rgba(255,255,255,0.08)); border-radius: 1px; }
+    .tl-arrow-dur { font-size: 9px; font-weight: 700; letter-spacing: 0.05em; color: var(--gold); white-space: nowrap; }
+    .tl-arrow-type { font-size: 8px; color: var(--text-secondary); white-space: nowrap; }
+
+    /* ── SECTION HEADERS ── */
+    .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; margin-top: 56px; }
+    .section-header:first-of-type { margin-top: 0; }
+    .section-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 980px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .section-pill.frames { background: rgba(191,245,73,0.1); border: 1px solid rgba(191,245,73,0.2); color: var(--lime); }
+    .section-pill.videos { background: rgba(212,168,87,0.1); border: 1px solid rgba(212,168,87,0.2); color: var(--gold); }
+    .section-pill svg { width: 11px; height: 11px; }
+    .section-meta { font-size: 13px; color: var(--text-secondary); font-weight: 300; }
+
+    /* ── PROMPT CARDS ── */
+    .prompt-grid { display: grid; gap: 16px; }
+
+    .prompt-card {
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .prompt-card:hover { border-color: rgba(255,255,255,0.12); }
+    .prompt-card.frame-card:hover { border-color: rgba(191,245,73,0.2); }
+    .prompt-card.video-card:hover { border-color: rgba(212,168,87,0.2); }
+
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; border-bottom: 1px solid var(--card-border); cursor: pointer;
+      user-select: none;
+    }
+    .card-header-left { display: flex; align-items: center; gap: 12px; }
+    .card-badge {
+      width: 32px; height: 32px; border-radius: 9px; display: flex;
+      align-items: center; justify-content: center; font-size: 11px;
+      font-family: var(--font-display); font-weight: 900; flex-shrink: 0;
+    }
+    .card-badge.f { background: var(--lime); color: #000; }
+    .card-badge.v { background: var(--gold); color: #000; }
+    .card-info .card-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); font-weight: 700; }
+    .card-info .card-title { font-size: 14px; font-weight: 700; font-family: var(--font-display); letter-spacing: -0.02em; margin-top: 2px; }
+    .card-header-right { display: flex; align-items: center; gap: 8px; }
+
+    .duration-tag {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 980px;
+      font-size: 10px; font-weight: 700; background: rgba(212,168,87,0.12); color: var(--gold);
+      border: 1px solid rgba(212,168,87,0.2);
+    }
+    .type-tag {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 980px;
+      font-size: 10px; font-weight: 600;
+    }
+    .type-tag.img-tag { background: rgba(191,245,73,0.08); color: var(--lime); border: 1px solid rgba(191,245,73,0.15); }
+    .type-tag.vid-tag { background: rgba(212,168,87,0.08); color: var(--gold); border: 1px solid rgba(212,168,87,0.15); }
+    .type-tag svg { width: 10px; height: 10px; }
+
+    .chevron { width: 18px; height: 18px; color: var(--text-secondary); transition: transform 0.25s ease, color 0.2s; flex-shrink: 0; }
+    .card-header:hover .chevron { color: #fff; }
+
+    .card-body { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.16,1,0.3,1); }
+    .card-body.open { max-height: 900px; }
+
+    .card-body-inner { padding: 0 20px 20px; }
+    .card-copy-row { display: flex; justify-content: flex-end; margin-bottom: 12px; padding-top: 16px; }
+
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 980px;
+      border: 1px solid var(--card-border); background: transparent; color: var(--text-secondary);
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.22s ease; font-family: var(--font-body);
+    }
+    .copy-btn:hover { background: var(--lime); color: #000; border-color: var(--lime); }
+    .copy-btn.copied { background: var(--lime); color: #000; border-color: var(--lime); }
+    .copy-btn svg { width: 13px; height: 13px; }
+
+    .prompt-text {
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.85;
+      color: rgba(255,255,255,0.65); white-space: pre-wrap; word-break: break-word;
+      background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px; padding: 20px; max-height: 360px; overflow-y: auto;
+    }
+    .prompt-text::-webkit-scrollbar { width: 4px; }
+    .prompt-text::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+    /* ── FOOTER NOTE ── */
+    .workflow-note {
+      margin-top: 64px; background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 32px;
+    }
+    .workflow-note h3 { font-family: var(--font-display); font-size: 14px; font-weight: 700; margin-bottom: 16px; color: var(--lime); letter-spacing: 0.02em; }
+    .workflow-steps { display: flex; flex-direction: column; gap: 10px; }
+    .workflow-step { display: flex; align-items: flex-start; gap: 14px; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 7px; background: rgba(191,245,73,0.15); border: 1px solid rgba(191,245,73,0.2);
+      color: var(--lime); font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .step-text { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+    .step-text strong { color: #fff; font-weight: 600; }
+
+    @media (max-width: 640px) {
+      .page { padding: 40px 16px 80px; }
+      .timeline { gap: 0; }
+      .tl-arrow-line { width: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb-1"></div>
+  <div class="bg-orb-2"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Oak Leaf Design Build
+      </div>
+      <h1>HERO <span class="lime">SCROLL</span><br><span class="faded">ANIMATION PROMPTS.</span></h1>
+      <p>7 still frames + 5 video transitions = 10 seconds total.<br>Generate the frames first, then use them as start/end for each video.</p>
+    </header>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+      <div class="tl-stage">
+        <div class="tl-node"><div class="tl-icon frame">🏠</div><div class="tl-label">F1 Overhead</div></div>
+      </div>
+      <div class="tl-arrow"><div class="tl-arrow-line"></div><div class="tl-arrow-dur">2s</div><div class="tl-arrow-type">V1 drone pan</div></div>
+      <div class="tl-stage">
+        <div class="tl-node"><div class="tl-icon frame">🏛</div><div class="tl-label">F2 Front Elevation</div></div>
+      </div>
+      <div class="tl-arrow"><div class="tl-arrow-line"></div><div class="tl-arrow-dur">1.5s</div><div class="tl-arrow-type">V2 blueprint</div></div>
+      <div class="tl-stage">
+        <div class="tl-node"><div class="tl-icon frame">📐</div><div class="tl-label">F3 CAD Drawing</div></div>
+      </div>
+      <div class="tl-arrow"><div class="tl-arrow-line"></div><div class="tl-arrow-dur">1.5s</div><div class="tl-arrow-type">V3 ground break</div></div>
+      <div class="tl-stage">
+        <div class="tl-node"><div class="tl-icon frame">🚧</div><div class="tl-label">F4 Site</div></div>
+      </div>
+      <div class="tl-arrow"><div class="tl-arrow-line"></div><div class="tl-arrow-dur">3s</div><div class="tl-arrow-type">V4 build up</div></div>
+      <div class="tl-stage">
+        <div class="tl-node"><div class="tl-icon frame">✨</div><div class="tl-label">F6 Finished</div></div>
+      </div>
+      <div class="tl-arrow"><div class="tl-arrow-line"></div><div class="tl-arrow-dur">2s</div><div class="tl-arrow-type">V5 reveal</div></div>
+      <div class="tl-stage">
+        <div class="tl-node"><div class="tl-icon frame">🏠</div><div class="tl-label">F7 Overhead End</div></div>
+      </div>
+    </div>
+
+    <!-- STILL FRAMES SECTION -->
+    <div class="section-header">
+      <div class="section-pill frames">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Still Frames
+      </div>
+      <div class="section-meta">7 key frames — generate these first in any image AI (Midjourney, Flux, DALL-E)</div>
+    </div>
+
+    <div class="prompt-grid">
+
+      <!-- F1 -->
+      <div class="prompt-card frame-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge f">F1</div>
+            <div class="card-info">
+              <div class="card-label">Still Frame · Image Generator</div>
+              <div class="card-title">Overhead Drone — Finished House (Opening Shot)</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="type-tag img-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>16:9</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">Cinematic aerial top-down drone photograph of a hyper-luxury modern house nestled in a dense Michigan woodland. The house is 2000s-era modernist architecture — flat roofs, cantilevered volumes over a lower terrace, floor-to-ceiling glass panels wrapping two sides, warm teak wood cladding panels alternating with raw board-formed concrete walls. The structure sits in a naturally cleared woodland opening surrounded by towering mature oak trees with full summer canopy. Dappled golden-hour afternoon light filters through the canopy, casting organic shadow patterns across the flat roof and stone-paved terrace below. A long winding single-lane driveway cuts through the trees leading to a motor court. Shot directly overhead — camera pointing straight down — full house visible in center of frame, lush woodland canopy filling all four sides. Ultra-luxury editorial architectural photography. Photorealistic render, no illustration. 16:9 aspect ratio. No sky visible — only treetops surrounding the house rooftop.
+
+Shot on Phase One IQ4 150MP drone rig, altitude 200ft, straight-down nadir. Golden-hour light. Ultra-sharp detail.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F2 -->
+      <div class="prompt-card frame-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge f">F2</div>
+            <div class="card-info">
+              <div class="card-label">Still Frame · Image Generator</div>
+              <div class="card-title">Front Elevation — Finished House (Ground Level)</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="type-tag img-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>16:9</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">Cinematic front elevation architectural photograph of a hyper-luxury modern house standing in a dense Michigan woodland. The house is 2000s-era modernist architecture — flat roofs with a dramatic cantilevered upper volume over an open ground-floor terrace, floor-to-ceiling glass panels spanning the facade, warm teak wood cladding alternating with raw board-formed concrete walls. A long straight driveway flanked by towering mature oaks leads directly to the house, perfectly centered in frame. Golden-hour light from camera-right bathes the facade in warm amber — long shadows cast left across the stone terrace, sky above the treeline a deep orange-to-indigo gradient. Minimal professional landscaping: river stone beds, ornamental grasses along the foundation, ground-level accent lighting. Ultra-luxury, editorial architectural photography style. Photorealistic. 16:9 aspect ratio.
+
+Shot on Phase One IQ4 150MP, 85mm tilt-shift, f/11, golden hour. Ultra-sharp detail, no distortion.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F3 -->
+      <div class="prompt-card frame-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge f">F3</div>
+            <div class="card-info">
+              <div class="card-label">Still Frame · Image Generator</div>
+              <div class="card-title">CAD / Architectural Drawing (Blueprint State)</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="type-tag img-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>16:9</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">Architectural CAD front elevation drawing of a luxury modern house rendered as precise white line art on a deep charcoal background (color: #1A1F14, near-black, NOT blue). Fine crisp white vector lines depicting: flat roof profile, cantilevered upper volume, floor-to-ceiling window grid with mullion lines, teak wood cladding panel reveal lines, board-formed concrete wall section lines, and terrace edge details. Architectural dimension lines with tick marks and measurements along the top and sides. Small construction annotation callouts in light gray. A ghost floor plan outline faintly visible beneath the elevation. A subtle title block in the lower-right corner: "RESIDENCE — FRONT ELEVATION — SCALE 1:50". The white CAD lines have a very faint luminous glow as if backlit. NOT a blue blueprint — white lines only on near-black charcoal. Clean, precise, high-end technical drawing. 16:9 aspect ratio.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F4 -->
+      <div class="prompt-card frame-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge f">F4</div>
+            <div class="card-info">
+              <div class="card-label">Still Frame · Image Generator</div>
+              <div class="card-title">Raw Construction Site — Ground Break</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="type-tag img-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>16:9</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">Cinematic wide-angle photograph of a raw construction site in a dense Michigan woodland clearing — the same clearing where the luxury house will be built. Bare compacted earth and excavated foundation trenches with rebar cages visible inside concrete forms. A yellow CAT 320 hydraulic excavator is parked left-center, and a CAT D6 bulldozer staged to the right. A crew of 13 construction workers in white and yellow hard hats and orange high-visibility vests are active across the site: some in the foundation trenches positioning rebar, some operating equipment, some unloading lumber from a flatbed. Large stacks of dimensional lumber, bags of concrete, steel rebar bundles, a white 40-foot construction site trailer, and two blue portable toilets near the tree line. Surveying stakes with orange flags mark the foundation corners. Overcast cool morning light, diffuse gray sky, faint ground mist at the oak tree line. Cinematic documentary construction photography. Photorealistic. 16:9 aspect ratio.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F5 -->
+      <div class="prompt-card frame-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge f">F5</div>
+            <div class="card-info">
+              <div class="card-label">Still Frame · Image Generator</div>
+              <div class="card-title">Mid-Build — Wood Framing Stage</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="type-tag img-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>16:9</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">Cinematic wide-angle photograph of a luxury house under construction in a wooded Michigan clearing, shot from the front elevation viewpoint. The two-story wood stick-frame skeleton is fully erected — roof trusses and LVL ridge beam in place, structural LVL beams spanning the dramatic cantilever on the upper level. OSB structural sheathing covers approximately 60% of the wall area. Workers on aluminum tube scaffolding on the right side are installing remaining sheathing panels. A large wrapped window unit (floor-to-ceiling, triple-pane) leans against the framing staged for installation. Stacks of fiber cement board panels and teak wood cladding planks in the foreground. Concrete foundation slab visible at base. Late afternoon light transitioning to golden hour — warm raking light hitting the raw framing, long shadows. Mature Michigan oaks in the background, late summer. Photorealistic, cinematic. 16:9 aspect ratio.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F6 -->
+      <div class="prompt-card frame-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge f">F6</div>
+            <div class="card-info">
+              <div class="card-label">Still Frame · Image Generator</div>
+              <div class="card-title">Interior Reveal — Through the Glass Window</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="type-tag img-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>16:9</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">Cinematic interior reveal photograph of a hyper-luxury modern home. Viewpoint: positioned just outside one large floor-to-ceiling glass window panel, camera pressed close to the glass looking inward at a slight upward angle. Interior scene: wide-plank white oak flooring receding into the space, full-height polished concrete accent wall on the left, a massive low-profile floating stone fireplace with a thin concrete mantel centered on the far wall with a contained fire burning, and a long open-plan living area extending beyond. Designer furniture: a deep cream curved organic sectional sofa, a low blackened walnut slab coffee table with a sculptural vessel, a bronze arc floor lamp, and a large abstract oil painting in warm earth tones on the far wall. Warm amber interior lighting from recessed ceiling fixtures and two pendants over a kitchen island visible in the background. The glass reflects bare Michigan oak silhouettes and the deep blue-hour twilight sky. A thin dark aluminum window frame edges the composition. Ultra-luxury interior architectural photography. Photorealistic. 16:9 aspect ratio.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F7 -->
+      <div class="prompt-card frame-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge f">F7</div>
+            <div class="card-info">
+              <div class="card-label">Still Frame · Image Generator</div>
+              <div class="card-title">Overhead Drone — Finished House (Closing Shot)</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="type-tag img-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>16:9 · Same angle as F1</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">Cinematic aerial top-down drone photograph of a completed hyper-luxury modern house in a dense Michigan woodland — IDENTICAL composition and camera altitude to Frame F1 (the opening overhead shot). The house is now fully built and immaculate: flat roofs with clean edge flashing, the cantilevered upper volume casting a geometric shadow on the stone terrace below, all floor-to-ceiling glass panels installed and catching reflections of the oak canopy above, warm teak wood cladding and board-formed concrete exterior complete with no scaffolding or site debris. Professional landscaping visible from above: ornamental grasses and low plantings along the foundation, a perfectly sealed stone-paved motor court, and manicured softscape beds between the house and tree line. Dappled golden-hour light through the mature Michigan oak canopy. Shot directly overhead, full house centered in frame, lush woodland surrounding all sides. Photorealistic, ultra-luxury editorial. 16:9 aspect ratio. No sky visible — only treetops and the complete, pristine house below.
+
+Shot on Phase One IQ4 150MP drone rig, altitude 200ft, straight-down nadir. Golden-hour light. Ultra-sharp detail.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end still frames grid -->
+
+    <!-- VIDEO TRANSITIONS SECTION -->
+    <div class="section-header">
+      <div class="section-pill videos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Video Transitions
+      </div>
+      <div class="section-meta">5 clips totaling 10 seconds — paste into Runway, Kling, Pika, or Higgsfield</div>
+    </div>
+
+    <div class="prompt-grid">
+
+      <!-- V1 -->
+      <div class="prompt-card video-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge v">V1</div>
+            <div class="card-info">
+              <div class="card-label">Video Transition · Start: F1 → End: F2</div>
+              <div class="card-title">Overhead Drone Pan Down to Front Elevation</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="duration-tag">2 sec</div>
+            <div class="type-tag vid-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Video</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">START FRAME (upload F1): Aerial top-down bird's-eye drone view looking straight down at a luxury modern house directly below — flat roofs, teak cladding, glass, in a wooded Michigan clearing. Golden-hour light through oak canopy. Only rooftops and treetops visible.
+
+END FRAME (upload F2): Ground-level front elevation view of the same house — straight driveway flanked by tall oaks, full facade visible, golden-hour amber light from the right.
+
+TRANSITION: A smooth, gimbal-stabilized drone camera move — the drone simultaneously tilts its pitch from 90 degrees (pointing straight down) to 0 degrees (pointing straight forward/level), while gently descending from high altitude to eye level. As the camera tilts forward, the house transforms from a flat plan view overhead into a full three-dimensional front elevation. The woodland remains present throughout the transition. The motion is slow, deliberate, and cinematic — no jitter, no acceleration artifacts, no wobble. Golden-hour warm light consistent throughout. The move feels like a luxury real estate film establishing shot.
+
+DURATION: 2 seconds. ASPECT RATIO: 16:9. STYLE: Photorealistic, cinematic drone footage quality. Smooth locked-off gimbal motion only — no camera shake. No cuts within the clip.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V2 -->
+      <div class="prompt-card video-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge v">V2</div>
+            <div class="card-info">
+              <div class="card-label">Video Transition · Start: F2 → End: F3</div>
+              <div class="card-title">House Dissolves into CAD Blueprint Drawing</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="duration-tag">1.5 sec</div>
+            <div class="type-tag vid-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Video</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">START FRAME (upload F2): Photorealistic front elevation view of a luxury modern house in Michigan woodland, golden-hour warm light, front facade centered.
+
+END FRAME (upload F3): The same house as precise white CAD line drawings on a deep charcoal near-black background (#1A1F14). Front elevation technical drawing with dimension lines, annotations, and a faint floor plan ghost below.
+
+TRANSITION: The photorealistic house image slowly darkens and fades toward near-black charcoal while white architectural line drawings simultaneously trace themselves over the geometry — roofline, window mullions, cladding panel reveals, wall edges, terrace edge, and dimension lines all draw themselves from left to right across the facade as if being drafted in real time by an invisible hand. At the midpoint, the photo is 60% faded and the CAD lines are 50% complete. At the end, the photo is fully dissolved and replaced by a complete luminous white-line technical elevation on near-black charcoal. The camera does not move — locked front elevation position throughout. The transition feels elegant and precise — like watching an architect reduce a building to its essential geometry.
+
+DURATION: 1.5 seconds. ASPECT RATIO: 16:9. STYLE: Start photorealistic warm, end white-line technical drawing on charcoal. No camera movement. Elegant, precise, cinematic.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V3 -->
+      <div class="prompt-card video-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge v">V3</div>
+            <div class="card-info">
+              <div class="card-label">Video Transition · Start: F3 → End: F4</div>
+              <div class="card-title">Blueprint Dissolves into Construction Site</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="duration-tag">1.5 sec</div>
+            <div class="type-tag vid-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Video</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">START FRAME (upload F3): White CAD architectural line drawings of a luxury house front elevation on deep charcoal (#1A1F14) background. Precise, luminous white technical lines.
+
+END FRAME (upload F4): Raw construction site — bare earth, CAT excavator, construction workers, rebar forms, lumber stacks, in a Michigan woodland clearing. Overcast cool morning light.
+
+TRANSITION: The white CAD lines blur slightly then shatter outward like fine particles scattering to the edges of the frame. As they dissolve and fade, the real world materializes from beneath — the near-black charcoal background brightens and desaturates to a cool overcast sky, bare compacted earth and muddy tire tracks emerge, a CAT excavator materializes left-center, and construction workers and equipment appear as if arriving on site. Dust and fine debris particles drift through the air in the early real-world frames, adding energy and motion. The camera maintains the same front-elevation framing throughout. The transition feels like breaking through from concept into reality — from the precision of the drawing into the rawness of the site.
+
+DURATION: 1.5 seconds. ASPECT RATIO: 16:9. STYLE: Start white lines on charcoal, end photorealistic construction site with cool overcast morning light. No camera movement throughout. Cinematic.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V4 -->
+      <div class="prompt-card video-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge v">V4</div>
+            <div class="card-info">
+              <div class="card-label">Video Transition · Start: F4 → End: F2 (finished)</div>
+              <div class="card-title">Construction Time-Lapse — Site to Completed House</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="duration-tag">3 sec</div>
+            <div class="type-tag vid-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Video · Longest clip</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">START FRAME (upload F4): Raw construction site — bare earth, CAT excavator, 13 workers, rebar, lumber, site trailer — Michigan woodland clearing, overcast morning.
+
+END FRAME (upload the finished front elevation, same angle): Completed hyper-luxury modern house — teak and concrete facade, full-height glass installed, stone terrace, professional landscaping, golden-hour light.
+
+TRANSITION: Accelerated construction time-lapse, camera locked to front elevation — smooth, continuous, no cuts. Sequence unfolds in layers:
+— Foundation concrete slab appears and cures (sky still overcast)
+— Wood framing skeleton rises rapidly, roof trusses fall into place
+— LVL cantilever beams extend over the terrace framing
+— OSB structural sheathing wraps the walls
+— Large floor-to-ceiling window units are lifted and slotted in
+— Board-formed concrete panels are poured in place on exterior walls
+— Teak wood cladding planks install from bottom to top
+— Roof edge flashing and flat roof membrane applied
+— Stone paving materializes on the terrace and driveway
+— Ornamental landscaping plants appear along the foundation
+— Workers move rapidly throughout the build phases, then disappear entirely as the house nears completion
+— The sky transitions continuously from cool overcast gray → afternoon clouds → warm golden-hour amber as time advances through the build
+— Final frame: pristine completed house, no workers, no equipment, golden hour
+
+DURATION: 3 seconds. ASPECT RATIO: 16:9. STYLE: Photorealistic throughout. Camera locked to front elevation — no camera movement, only the building changes. Satisfying, cinematic, purposeful.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V5 -->
+      <div class="prompt-card video-card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-header-left">
+            <div class="card-badge v">V5</div>
+            <div class="card-info">
+              <div class="card-label">Video Transition · Start: F2 (finished) → End: F7</div>
+              <div class="card-title">Camera Push Through Glass Window + Final Overhead</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <div class="duration-tag">2 sec</div>
+            <div class="type-tag vid-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Video · Final clip</div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-copy-row">
+              <button class="copy-btn" onclick="copyPrompt(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>
+            </div>
+            <div class="prompt-text">This clip has two movements — generate as two separate 1-second clips then stitch:
+
+CLIP 5A — PUSH THROUGH WINDOW (1 second):
+START: Completed luxury house front elevation, golden hour, oaks, stone driveway.
+Camera slowly and smoothly pushes forward toward the house, rising very slightly, homing in on the largest floor-to-ceiling glass window panel. As the camera reaches and passes through the glass, the glass dissolves cinematically — the exterior world peels away — and the warm luxury interior reveals: white oak floors, stone fireplace with a low flame, cream sectional, concrete accent wall, warm amber lighting. The interior envelops the frame as the camera completes the pass-through. This is a magical, prestige-brand camera move — like a Lexus commercial or Apple keynote reveal. Smooth, purposeful, no shake.
+
+CLIP 5B — CUT TO FINAL OVERHEAD (1 second):
+Hard cut to: Aerial top-down drone view of the completed house surrounded by Michigan woodland canopy, golden-hour light filtering through oak leaves. The house is pristine and complete below. The camera is still — locked overhead. This is the mirror image of the opening F1 shot, completing the full circle of the construction journey. Hold for 1 second.
+
+COMBINED DURATION: 2 seconds total (1s push + 1s overhead hold). ASPECT RATIO: 16:9. STYLE: Photorealistic, cinematic, ultra-luxury. No camera shake on the push. The overhead cut is clean and confident.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end video grid -->
+
+    <!-- WORKFLOW NOTE -->
+    <div class="workflow-note">
+      <h3>Recommended Build Order</h3>
+      <div class="workflow-steps">
+        <div class="workflow-step"><div class="step-num">1</div><div class="step-text"><strong>Generate F1 + F2 first</strong> — these are your anchor frames. Get the house design locked in (architecture, materials, woodland setting, lighting) before generating the others. Use F1/F2 as reference images for all remaining frames.</div></div>
+        <div class="workflow-step"><div class="step-num">2</div><div class="step-text"><strong>Generate F3 → F7</strong> using F1/F2 as style reference — upload as image reference in Midjourney ("--sref") or Flux ("image prompt") to maintain consistency across all frames.</div></div>
+        <div class="workflow-step"><div class="step-num">3</div><div class="step-text"><strong>Generate videos V1 → V5</strong> in order — upload the corresponding start and end frames into your video model (Runway Gen-3, Kling, Pika 2.0, or Higgsfield). For V4 (build sequence) consider generating at 6 seconds and speed-ramping to 3s in post.</div></div>
+        <div class="workflow-step"><div class="step-num">4</div><div class="step-text"><strong>Stitch all 5 clips</strong> end-to-end in any video editor (CapCut, Premiere, DaVinci) = 10 seconds total. Then run through <strong>/3d-animation-creator</strong> to extract frames and wire up the scroll-driven canvas hero.</div></div>
+        <div class="workflow-step"><div class="step-num">5</div><div class="step-text"><strong>Frame count estimate at 15fps:</strong> 10 sec × 15fps = 150 frames. At ~50KB per compressed AVIF frame, that's ~7.5MB total — fast enough for web with lazy loading and intersection observer prefetch.</div></div>
+      </div>
+    </div>
+
+  </div><!-- end page -->
+
+  <script>
+    // Confetti
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let pieces = [], animating = false;
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+    const colors = ['#BFF549','#D4A857','#60a5fa','#f472b6','#a78bfa','#34d399','#fb923c','#fff'];
+    function launch() {
+      pieces = [];
+      for (let i = 0; i < 140; i++) {
+        pieces.push({
+          x: window.innerWidth/2 + (Math.random()-0.5)*300, y: window.innerHeight/2,
+          vx: (Math.random()-0.5)*18, vy: -(Math.random()*16+6),
+          w: Math.random()*10+4, h: Math.random()*6+3,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          r: Math.random()*360, rs: (Math.random()-0.5)*14,
+          g: 0.3+Math.random()*0.15, op: 1, decay: 0.009+Math.random()*0.007,
+          shape: Math.random() > 0.5 ? 'rect' : 'circle'
+        });
+      }
+      if (!animating) { animating = true; tick(); }
+    }
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = 0;
+      for (const p of pieces) {
+        if (p.op <= 0) continue; alive++;
+        p.x += p.vx; p.vy += p.g; p.y += p.vy; p.vx *= 0.99;
+        p.r += p.rs; p.op -= p.decay;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r*Math.PI/180);
+        ctx.globalAlpha = Math.max(0, p.op); ctx.fillStyle = p.color;
+        if (p.shape === 'rect') ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        else { ctx.beginPath(); ctx.arc(0,0,p.w/2,0,Math.PI*2); ctx.fill(); }
+        ctx.restore();
+      }
+      if (alive > 0) requestAnimationFrame(tick);
+      else { animating = false; ctx.clearRect(0,0,canvas.width,canvas.height); }
+    }
+
+    // Toggle cards
+    function toggleCard(header) {
+      const body = header.nextElementSibling;
+      const chevron = header.querySelector('.chevron');
+      const isOpen = body.classList.contains('open');
+      body.classList.toggle('open');
+      chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+    }
+
+    // Copy prompt
+    function copyPrompt(btn) {
+      const text = btn.closest('.card-body-inner').querySelector('.prompt-text').textContent;
+      navigator.clipboard.writeText(text.trim()).then(() => {
+        launch();
+        btn.classList.add('copied');
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Copied!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy';
+        }, 2200);
+      });
+    }
+
+    // Open first card by default
+    document.addEventListener('DOMContentLoaded', () => {
+      const first = document.querySelector('.card-header');
+      if (first) toggleCard(first);
+    });
+  </script>
+</body>
+</html>

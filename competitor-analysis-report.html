@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Competitor Analysis Report — Oak Leaf Design Build</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep-olive:   #2C3A1E;
+      --charcoal:     #1A1F14;
+      --limestone:    #E8E0D0;
+      --parchment:    #F5F1EA;
+      --bronze:       #8B7355;
+      --harvest:      #6B7A2A;
+      --ink:          #2A2A24;
+      --white:        #FFFFFF;
+      --red-flag:     #C0392B;
+      --green-win:    #27AE60;
+      --amber-mid:    #E67E22;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--parchment);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ── COVER ── */
+    .cover {
+      background: var(--charcoal);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(44,58,30,0.6) 0%, transparent 70%);
+    }
+    .cover-inner { position: relative; max-width: 860px; }
+    .cover-tag {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 24px;
+    }
+    .cover h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--limestone);
+      margin-bottom: 24px;
+    }
+    .cover h1 em { font-style: italic; color: var(--white); }
+    .cover-sub {
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 48px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 32px;
+    }
+    .cover-meta-item { }
+    .cover-meta-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 4px;
+    }
+    .cover-meta-value { font-size: 15px; color: rgba(255,255,255,0.8); }
+    .cover-leaf {
+      position: absolute;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 280px;
+      opacity: 0.04;
+      user-select: none;
+      line-height: 1;
+    }
+
+    /* ── LAYOUT ── */
+    .page { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+    .section { margin-bottom: 80px; }
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--limestone);
+    }
+    .section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--deep-olive);
+      margin-bottom: 20px;
+    }
+    .section-lead {
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(42,42,36,0.75);
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    /* ── EXECUTIVE SUMMARY ── */
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--limestone);
+      border: 1px solid var(--limestone);
+      margin-bottom: 40px;
+    }
+    .exec-stat {
+      background: var(--white);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .exec-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 300;
+      color: var(--deep-olive);
+      line-height: 1;
+      display: block;
+    }
+    .exec-stat-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-top: 8px;
+    }
+
+    /* ── SCORE TABLE ── */
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+    .score-table thead tr {
+      background: var(--deep-olive);
+      color: var(--white);
+    }
+    .score-table thead th {
+      padding: 14px 16px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .score-table tbody tr {
+      border-bottom: 1px solid var(--limestone);
+      transition: background 0.2s;
+    }
+    .score-table tbody tr:hover { background: rgba(232,224,208,0.4); }
+    .score-table tbody tr.client-row { background: rgba(107,122,42,0.08); }
+    .score-table tbody tr.client-row td { font-weight: 500; }
+    .score-table td {
+      padding: 14px 16px;
+      vertical-align: middle;
+    }
+    .score-table .competitor-name {
+      font-weight: 500;
+      color: var(--deep-olive);
+    }
+    .score-table .competitor-url {
+      font-size: 11px;
+      color: var(--bronze);
+      display: block;
+    }
+    .score-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 500;
+      min-width: 44px;
+      text-align: center;
+    }
+    .score-high { background: rgba(39,174,96,0.12); color: #1E8449; }
+    .score-mid  { background: rgba(230,126,34,0.12); color: #B7770D; }
+    .score-low  { background: rgba(192,57,43,0.12);  color: #A93226; }
+
+    /* Score bar */
+    .score-bar-wrap { display: flex; align-items: center; gap: 10px; }
+    .score-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--limestone);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--harvest);
+    }
+
+    /* ── COMPETITOR CARDS ── */
+    .competitor-cards { display: flex; flex-direction: column; gap: 40px; }
+    .comp-card {
+      background: var(--white);
+      border: 1px solid var(--limestone);
+      overflow: hidden;
+    }
+    .comp-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--limestone);
+      background: var(--parchment);
+    }
+    .comp-card-rank {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      font-weight: 300;
+      color: var(--limestone);
+      line-height: 1;
+      margin-right: 20px;
+      flex-shrink: 0;
+    }
+    .comp-card-info { flex: 1; }
+    .comp-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--deep-olive);
+      margin-bottom: 4px;
+    }
+    .comp-card-url {
+      font-size: 12px;
+      color: var(--bronze);
+      letter-spacing: 0.05em;
+    }
+    .comp-card-tagline {
+      font-style: italic;
+      color: rgba(42,42,36,0.6);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .comp-score-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--deep-olive);
+      line-height: 1;
+      text-align: right;
+    }
+    .comp-score-badge span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--bronze);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+    }
+    .comp-card-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .comp-card-col {
+      padding: 28px 32px;
+      border-right: 1px solid var(--limestone);
+    }
+    .comp-card-col:last-child { border-right: none; }
+    .comp-col-title {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 16px;
+    }
+    .comp-card-body ul { padding-left: 0; list-style: none; }
+    .comp-card-body li {
+      font-size: 14px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--parchment);
+      color: var(--ink);
+      display: flex;
+      gap: 10px;
+    }
+    .comp-card-body li::before { content: '—'; color: var(--bronze); flex-shrink: 0; }
+    .comp-card-body li:last-child { border-bottom: none; }
+    .comp-swatches {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 2px;
+      border: 1px solid rgba(0,0,0,0.08);
+      position: relative;
+      cursor: default;
+    }
+    .swatch::after {
+      content: attr(data-hex);
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      color: var(--bronze);
+      white-space: nowrap;
+    }
+    .comp-font-pair {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .font-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--parchment);
+      padding: 6px 12px;
+      border-radius: 2px;
+      font-size: 12px;
+    }
+    .font-badge-role {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .comp-card-footer {
+      padding: 20px 32px;
+      background: var(--charcoal);
+      color: var(--white);
+    }
+    .comp-card-footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .comp-footer-label {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 6px;
+    }
+    .comp-footer-text { font-size: 13px; color: rgba(255,255,255,0.8); }
+    .comp-footer-text.win { color: #58D68D; }
+    .comp-footer-text.gap { color: #F0B27A; }
+
+    /* ── PATTERNS ── */
+    .patterns-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--limestone); }
+    .pattern-card {
+      background: var(--white);
+      padding: 28px 24px;
+    }
+    .pattern-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--limestone);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .pattern-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--deep-olive);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .pattern-text { font-size: 13px; color: rgba(42,42,36,0.75); line-height: 1.6; }
+
+    /* ── OPPORTUNITIES ── */
+    .opp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .opp-card {
+      background: var(--deep-olive);
+      color: var(--white);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .opp-card::before {
+      content: attr(data-num);
+      position: absolute;
+      right: -10px;
+      top: -20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.05);
+      line-height: 1;
+    }
+    .opp-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--limestone);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .opp-card-text { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+    .opp-card-tag {
+      margin-top: 20px;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    /* ── CONCLUSION ── */
+    .conclusion {
+      background: var(--deep-olive);
+      color: var(--white);
+      padding: 80px 60px;
+      text-align: center;
+    }
+    .conclusion h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 300;
+      color: var(--limestone);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+    .conclusion h2 em { font-style: italic; color: var(--white); }
+    .conclusion p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.65);
+      max-width: 620px;
+      margin: 0 auto 48px;
+    }
+    .conclusion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.1);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .conclusion-stat {
+      padding: 32px 24px;
+      background: rgba(255,255,255,0.04);
+    }
+    .conclusion-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 300;
+      color: var(--white);
+      display: block;
+      line-height: 1;
+    }
+    .conclusion-stat-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-top: 8px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--bronze);
+      margin: 32px auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .exec-grid { grid-template-columns: repeat(2, 1fr); }
+      .comp-card-body { grid-template-columns: 1fr; }
+      .comp-card-col { border-right: none; border-bottom: 1px solid var(--limestone); }
+      .patterns-grid { grid-template-columns: repeat(2, 1fr); }
+      .opp-grid { grid-template-columns: 1fr; }
+      .cover { padding: 48px 32px; }
+      .cover-leaf { display: none; }
+      .cover-meta { flex-direction: column; gap: 20px; }
+      .comp-card-footer-grid { grid-template-columns: 1fr; }
+      .conclusion-grid { grid-template-columns: 1fr; }
+      .conclusion { padding: 48px 32px; }
+      .comp-card-header { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-leaf">🌿</div>
+  <div class="cover-inner">
+    <div class="cover-tag">Prepared for Oak Leaf Design Build · Ann Arbor, MI</div>
+    <h1>Ann Arbor<br><em>Design-Build</em><br>Market Report</h1>
+    <p class="cover-sub">A comprehensive analysis of your competitive landscape — who leads, how they win, and exactly where Oak Leaf can dominate.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Competitors Analyzed</div>
+        <div class="cover-meta-value">5 Direct Competitors</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Market</div>
+        <div class="cover-meta-value">Ann Arbor, SE Michigan</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Report Date</div>
+        <div class="cover-meta-value">April 2026</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Prepared By</div>
+        <div class="cover-meta-value">Lukas Krzeminski</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ BODY ══════════════════════════════ -->
+<div class="page">
+
+  <!-- Executive Summary -->
+  <div class="section">
+    <div class="section-label">01 — Executive Summary</div>
+    <h2>The Market at a Glance</h2>
+    <p class="section-lead">Ann Arbor's design-build market is dominated by 5 established players. The current landscape rewards process transparency, professional photography, and active content. Oak Leaf's existing site scores 3.0/10 — placing it last in the market despite having the most distinctive founder story, the widest project range, and the deepest design philosophy of any local competitor.</p>
+
+    <div class="exec-grid">
+      <div class="exec-stat">
+        <span class="exec-stat-num">5</span>
+        <div class="exec-stat-label">Direct Competitors Analyzed</div>
+      </div>
+      <div class="exec-stat">
+        <span class="exec-stat-num">8.7</span>
+        <div class="exec-stat-label">Market Leader Score (Meadowlark)</div>
+      </div>
+      <div class="exec-stat">
+        <span class="exec-stat-num">3.0</span>
+        <div class="exec-stat-label">Oak Leaf Current Score</div>
+      </div>
+      <div class="exec-stat">
+        <span class="exec-stat-num">6</span>
+        <div class="exec-stat-label">Unique Advantages Identified</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score Table -->
+  <div class="section">
+    <div class="section-label">02 — Competitive Scoring</div>
+    <h2>Market Benchmark Table</h2>
+    <p class="section-lead">Each competitor scored across 7 criteria. Scores are composite ratings based on live site analysis conducted April 2026.</p>
+
+    <table class="score-table">
+      <thead>
+        <tr>
+          <th>Competitor</th>
+          <th>Search</th>
+          <th>Design</th>
+          <th>Content</th>
+          <th>Social Proof</th>
+          <th>CTA</th>
+          <th>Mobile</th>
+          <th>Overall</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="competitor-name">Meadowlark Design+Build</span>
+            <span class="competitor-url">meadowlarkbuilders.com</span>
+          </td>
+          <td><span class="score-pill score-high">9</span></td>
+          <td><span class="score-pill score-high">8</span></td>
+          <td><span class="score-pill score-high">9</span></td>
+          <td><span class="score-pill score-high">9</span></td>
+          <td><span class="score-pill score-high">9</span></td>
+          <td><span class="score-pill score-high">8</span></td>
+          <td><span class="score-pill score-high">8.7</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="competitor-name">Kendall Design+Build</span>
+            <span class="competitor-url">kendalldesignbuild.com</span>
+          </td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-high">9</span></td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-high">8</span></td>
+          <td><span class="score-pill score-mid">7.5</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="competitor-name">Forward Design Build Remodel</span>
+            <span class="competitor-url">planforward.net</span>
+          </td>
+          <td><span class="score-pill score-high">8</span></td>
+          <td><span class="score-pill score-mid">6</span></td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-high">8</span></td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-mid">7.2</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="competitor-name">Rochman Design Build</span>
+            <span class="competitor-url">rochmandesignbuild.com</span>
+          </td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-mid">6</span></td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-high">8</span></td>
+          <td><span class="score-pill score-low">5</span></td>
+          <td><span class="score-pill score-mid">6</span></td>
+          <td><span class="score-pill score-mid">6.5</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="competitor-name">Alpha Design+Build</span>
+            <span class="competitor-url">alphadesignbuild.com</span>
+          </td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-low">4</span></td>
+          <td><span class="score-pill score-mid">7</span></td>
+          <td><span class="score-pill score-high">9</span></td>
+          <td><span class="score-pill score-mid">6</span></td>
+          <td><span class="score-pill score-low">5</span></td>
+          <td><span class="score-pill score-mid">6.3</span></td>
+        </tr>
+        <tr class="client-row">
+          <td>
+            <span class="competitor-name">⬤ Oak Leaf Design Build (Current)</span>
+            <span class="competitor-url">f11961deb5.nxcli.net — staging site</span>
+          </td>
+          <td><span class="score-pill score-low">2</span></td>
+          <td><span class="score-pill score-low">3</span></td>
+          <td><span class="score-pill score-low">5</span></td>
+          <td><span class="score-pill score-low">1</span></td>
+          <td><span class="score-pill score-low">3</span></td>
+          <td><span class="score-pill score-low">4</span></td>
+          <td><span class="score-pill score-low">3.0</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Competitor Deep Dives -->
+  <div class="section">
+    <div class="section-label">03 — Competitor Deep Dives</div>
+    <h2>Who You're Up Against</h2>
+    <p class="section-lead">Five sites, live-scraped and analyzed. Visual identity, content strategy, conversion architecture, and critical gaps — all mapped.</p>
+
+    <div class="competitor-cards">
+
+      <!-- Meadowlark -->
+      <div class="comp-card">
+        <div class="comp-card-header">
+          <div class="comp-card-rank">#1</div>
+          <div class="comp-card-info">
+            <div class="comp-card-name">Meadowlark Design+Build</div>
+            <div class="comp-card-url">meadowlarkbuilders.com</div>
+            <div class="comp-card-tagline">"Your Vision, Realized."</div>
+          </div>
+          <div class="comp-score-badge">8.7<span>Overall Score</span></div>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-card-col">
+            <div class="comp-col-title">Visual Identity</div>
+            <div class="comp-swatches" style="margin-bottom: 32px;">
+              <div class="swatch" style="background:#F49F00;" data-hex="#F49F00"></div>
+              <div class="swatch" style="background:#CF571C;" data-hex="#CF571C"></div>
+              <div class="swatch" style="background:#715620;" data-hex="#715620"></div>
+              <div class="swatch" style="background:#F7F4F0;" data-hex="#F7F4F0"></div>
+            </div>
+            <div class="comp-font-pair">
+              <div class="font-badge">
+                <div class="font-badge-role">Heading</div>
+                Larken (Editorial Serif)
+              </div>
+              <div class="font-badge">
+                <div class="font-badge-role">Body</div>
+                Inter (Clean Sans)
+              </div>
+            </div>
+          </div>
+          <div class="comp-card-col">
+            <div class="comp-col-title">What They Do Well</div>
+            <ul>
+              <li>Active blog drives SEO traffic consistently</li>
+              <li>"Book a Call" CTA — lowest friction in the market</li>
+              <li>3-year warranty displayed prominently</li>
+              <li>Green building as dedicated service category</li>
+              <li>Project type filter on contact form (leads qualify themselves)</li>
+              <li>Nationally recognized positioning stated upfront</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-card-footer">
+          <div class="comp-card-footer-grid">
+            <div>
+              <div class="comp-footer-label">Their Biggest Win</div>
+              <div class="comp-footer-text win">Content marketing machine — blog, SEO, consistent updates. This is how they own Google page 1.</div>
+            </div>
+            <div>
+              <div class="comp-footer-label">Their Critical Gap (Oak Leaf Opportunity)</div>
+              <div class="comp-footer-text gap">Zero personal founder story. Zero design philosophy. Feels corporate. Oak Leaf wins on personality and artisanal authenticity.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kendall -->
+      <div class="comp-card">
+        <div class="comp-card-header">
+          <div class="comp-card-rank">#2</div>
+          <div class="comp-card-info">
+            <div class="comp-card-name">Kendall Design+Build</div>
+            <div class="comp-card-url">kendalldesignbuild.com</div>
+            <div class="comp-card-tagline">"A Higher Standard of Renovation"</div>
+          </div>
+          <div class="comp-score-badge">7.5<span>Overall Score</span></div>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-card-col">
+            <div class="comp-col-title">Visual Identity</div>
+            <div class="comp-swatches" style="margin-bottom: 32px;">
+              <div class="swatch" style="background:#42636E;" data-hex="#42636E"></div>
+              <div class="swatch" style="background:#CBC4B6;" data-hex="#CBC4B6"></div>
+              <div class="swatch" style="background:#FBFBFB;" data-hex="#FBFBFB"></div>
+              <div class="swatch" style="background:#311F17;" data-hex="#311F17"></div>
+            </div>
+            <div class="comp-font-pair">
+              <div class="font-badge">
+                <div class="font-badge-role">Heading</div>
+                Freight Big Pro (Luxury Serif)
+              </div>
+              <div class="font-badge">
+                <div class="font-badge-role">Body</div>
+                Open Sans
+              </div>
+            </div>
+          </div>
+          <div class="comp-card-col">
+            <div class="comp-col-title">What They Do Well</div>
+            <ul>
+              <li>Most design-forward aesthetic in the market</li>
+              <li>Women-led positioning — clear, proud, differentiated</li>
+              <li>Editorially named projects ("Forever Home")</li>
+              <li>Awards prominently displayed (Detroit Design Awards)</li>
+              <li>Community/charity section builds brand identity</li>
+              <li>Luxury serif font pairing — premium feel</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-card-footer">
+          <div class="comp-card-footer-grid">
+            <div>
+              <div class="comp-footer-label">Their Biggest Win</div>
+              <div class="comp-footer-text win">Visual design quality closest to luxury interior studio. The "Inquire" CTA signals premium positioning — clients expect to be selected, not just accepted.</div>
+            </div>
+            <div>
+              <div class="comp-footer-label">Their Critical Gap (Oak Leaf Opportunity)</div>
+              <div class="comp-footer-text gap">Not Ann Arbor-based. Zero sustainability angle. No price transparency. Oak Leaf wins on local roots, green ethic, and radical pricing honesty.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forward -->
+      <div class="comp-card">
+        <div class="comp-card-header">
+          <div class="comp-card-rank">#3</div>
+          <div class="comp-card-info">
+            <div class="comp-card-name">Forward Design Build Remodel</div>
+            <div class="comp-card-url">planforward.net</div>
+            <div class="comp-card-tagline">"Rediscover the Joy of Coming Home"</div>
+          </div>
+          <div class="comp-score-badge">7.2<span>Overall Score</span></div>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-card-col">
+            <div class="comp-col-title">Visual Identity</div>
+            <div class="comp-swatches" style="margin-bottom: 32px;">
+              <div class="swatch" style="background:#1C8CAB;" data-hex="#1C8CAB"></div>
+              <div class="swatch" style="background:#4E5D75;" data-hex="#4E5D75"></div>
+              <div class="swatch" style="background:#FFFFFF;" data-hex="#FFFFFF"></div>
+            </div>
+            <div class="comp-font-pair">
+              <div class="font-badge">
+                <div class="font-badge-role">Heading</div>
+                Futura PT / Montserrat
+              </div>
+              <div class="font-badge">
+                <div class="font-badge-role">Body</div>
+                Montserrat
+              </div>
+            </div>
+          </div>
+          <div class="comp-card-col">
+            <div class="comp-col-title">What They Do Well</div>
+            <ul>
+              <li>YouTube video testimonials — unique format in this market</li>
+              <li>25+ year positioning — trust through longevity</li>
+              <li>Service-specific SEO landing pages (Kitchen Remodels Ann Arbor)</li>
+              <li>Detailed contact form captures intent and timeline</li>
+              <li>Emotional headline: "Joy of Coming Home"</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-card-footer">
+          <div class="comp-card-footer-grid">
+            <div>
+              <div class="comp-footer-label">Their Biggest Win</div>
+              <div class="comp-footer-text win">YouTube video testimonials are the most powerful trust medium in the market. Story-driven client videos convert better than written quotes.</div>
+            </div>
+            <div>
+              <div class="comp-footer-label">Their Critical Gap (Oak Leaf Opportunity)</div>
+              <div class="comp-footer-text gap">Generic Squarespace visual design. No design philosophy. No founder story. Oak Leaf wins on visual identity and design credibility.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rochman -->
+      <div class="comp-card">
+        <div class="comp-card-header">
+          <div class="comp-card-rank">#4</div>
+          <div class="comp-card-info">
+            <div class="comp-card-name">Rochman Design Build</div>
+            <div class="comp-card-url">rochmandesignbuild.com</div>
+            <div class="comp-card-tagline">"Elevating Your Love of Home"</div>
+          </div>
+          <div class="comp-score-badge">6.5<span>Overall Score</span></div>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-card-col">
+            <div class="comp-col-title">Visual Identity</div>
+            <div class="comp-swatches" style="margin-bottom: 32px;">
+              <div class="swatch" style="background:#165B9D;" data-hex="#165B9D"></div>
+              <div class="swatch" style="background:#AA0719;" data-hex="#AA0719"></div>
+              <div class="swatch" style="background:#8B8786;" data-hex="#8B8786"></div>
+            </div>
+            <div class="comp-font-pair">
+              <div class="font-badge">
+                <div class="font-badge-role">Heading + Body</div>
+                Proxima Nova (one font only)
+              </div>
+            </div>
+          </div>
+          <div class="comp-card-col">
+            <div class="comp-col-title">What They Do Well</div>
+            <ul>
+              <li>GuildQuality Guildmaster Highest Distinction badge — strongest credibility signal in market</li>
+              <li>36 years — longest tenure of any competitor</li>
+              <li>Before/After photo section — high-conversion format</li>
+              <li>Current projects tracking — ongoing content strategy</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-card-footer">
+          <div class="comp-card-footer-grid">
+            <div>
+              <div class="comp-footer-label">Their Biggest Win</div>
+              <div class="comp-footer-text win">GuildQuality badge signals verified client satisfaction. Before/after photos are the single most persuasive format for renovation leads — imagination + proof in one frame.</div>
+            </div>
+            <div>
+              <div class="comp-footer-label">Their Critical Gap (Oak Leaf Opportunity)</div>
+              <div class="comp-footer-text gap">Dated Squarespace design. No design philosophy articulated. No sustainability story. Weak CTAs. Oak Leaf wins on design credibility and brand personality.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alpha -->
+      <div class="comp-card">
+        <div class="comp-card-header">
+          <div class="comp-card-rank">#5</div>
+          <div class="comp-card-info">
+            <div class="comp-card-name">Alpha Design+Build</div>
+            <div class="comp-card-url">alphadesignbuild.com</div>
+            <div class="comp-card-tagline">"Your custom design + build experts!"</div>
+          </div>
+          <div class="comp-score-badge">6.3<span>Overall Score</span></div>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-card-col">
+            <div class="comp-col-title">Visual Identity</div>
+            <div class="comp-swatches" style="margin-bottom: 32px;">
+              <div class="swatch" style="background:#00799E;" data-hex="#00799E"></div>
+              <div class="swatch" style="background:#F2F204;" data-hex="#F2F204"></div>
+              <div class="swatch" style="background:#FFFFFF;" data-hex="#FFFFFF"></div>
+            </div>
+            <div class="comp-font-pair">
+              <div class="font-badge">
+                <div class="font-badge-role">Heading + Body</div>
+                Roboto (generic, 2012-era)
+              </div>
+            </div>
+          </div>
+          <div class="comp-card-col">
+            <div class="comp-col-title">What They Do Well</div>
+            <ul>
+              <li>20+ full testimonials on homepage — trust by volume</li>
+              <li>Dream → Design → Build framework — simple, memorable</li>
+              <li>35+ years positioning</li>
+              <li>Local regulatory expertise positioning (unique angle)</li>
+              <li>"From Jackson to Livonia" service area — geographic clarity</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-card-footer">
+          <div class="comp-card-footer-grid">
+            <div>
+              <div class="comp-footer-label">Their Biggest Win</div>
+              <div class="comp-footer-text win">Testimonial volume creates a psychological "everyone loves them" effect. 20+ named testimonials with specific client cities removes all doubt about track record.</div>
+            </div>
+            <div>
+              <div class="comp-footer-label">Their Critical Gap (Oak Leaf Opportunity)</div>
+              <div class="comp-footer-text gap">2012-era website design — the weakest visual presence in the market. No design philosophy. No sustainability. Oak Leaf wins on every design dimension.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Patterns of the Top 10% -->
+  <div class="section">
+    <div class="section-label">04 — What Winners Do</div>
+    <h2>Patterns of the Top 10%</h2>
+    <p class="section-lead">Five practices that consistently separate the elite from the average in this market — and that Oak Leaf's new site must execute on all five.</p>
+
+    <div class="patterns-grid">
+      <div class="pattern-card">
+        <div class="pattern-num">01</div>
+        <div class="pattern-title">Named Project Portfolio</div>
+        <p class="pattern-text">Elite sites name projects editorially ("Forever Home," "Manor Drive") — not generically ("Project 3"). Named projects feel like case studies with stories to tell.</p>
+      </div>
+      <div class="pattern-card">
+        <div class="pattern-num">02</div>
+        <div class="pattern-title">"Book a Call" Not "Contact Us"</div>
+        <p class="pattern-text">Specific, low-friction CTAs convert 2–3× better than generic "Contact Us" buttons. Set expectations — "Book a Call" tells the visitor exactly what happens next.</p>
+      </div>
+      <div class="pattern-card">
+        <div class="pattern-num">03</div>
+        <div class="pattern-title">Transparent Process Education</div>
+        <p class="pattern-text">Fear of the unknown is the #1 barrier to renovation leads. Every top site devotes serious page real estate to explaining each phase, timing, and cost.</p>
+      </div>
+      <div class="pattern-card">
+        <div class="pattern-num">04</div>
+        <div class="pattern-title">Triple-Stacked Social Proof</div>
+        <p class="pattern-text">Top performers layer social proof: (1) named testimonials, (2) industry awards/badges, (3) years in business. Never rely on just one trust signal.</p>
+      </div>
+      <div class="pattern-card">
+        <div class="pattern-num">05</div>
+        <div class="pattern-title">Active Content Platform</div>
+        <p class="pattern-text">Meadowlark blogs. Forward posts YouTube videos. Rochman tracks current projects. Passive sites that never update rank lower and convert worse. Full stop.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Oak Leaf Opportunities -->
+  <div class="section">
+    <div class="section-label">05 — Where Oak Leaf Wins</div>
+    <h2>Six Uncontested Advantages</h2>
+    <p class="section-lead">These are the six positions Oak Leaf can own that no competitor currently occupies — genuine differentiation, not marketing spin.</p>
+
+    <div class="opp-grid">
+      <div class="opp-card" data-num="1">
+        <div class="opp-card-title">The Designer's Eye Story</div>
+        <p class="opp-card-text">Nick's art school → architecture → builder path is genuinely rare. No competitor has this founder story. It is the primary brand differentiator and it costs nothing to tell.</p>
+        <div class="opp-card-tag">Founder Story · Unique Position</div>
+      </div>
+      <div class="opp-card" data-num="2">
+        <div class="opp-card-title">Sustainability as Core Identity</div>
+        <p class="opp-card-text">Every competitor mentions green building as a feature or add-on. Oak Leaf should own reuse, waste reduction, and natural materials as a brand pillar — not a bullet point.</p>
+        <div class="opp-card-tag">Brand Pillar · Underserved</div>
+      </div>
+      <div class="opp-card" data-num="3">
+        <div class="opp-card-title">"Both Sides of the Wall" Advantage</div>
+        <p class="opp-card-text">Nick's ability to make design changes mid-construction is a genuine competitive moat. No competitor articulates this benefit clearly — it eliminates the #1 horror story in remodeling.</p>
+        <div class="opp-card-tag">Functional Differentiator · High Value</div>
+      </div>
+      <div class="opp-card" data-num="4">
+        <div class="opp-card-title">Radical Price Transparency</div>
+        <p class="opp-card-text">Publishing schematic fees, hourly rates, and CAD costs is radical in this industry. It earns immediate trust with Ann Arbor's educated, research-driven client base.</p>
+        <div class="opp-card-tag">Trust Builder · Ann Arbor Specific</div>
+      </div>
+      <div class="opp-card" data-num="5">
+        <div class="opp-card-title">LGBT-Affirming as Brand Pillar</div>
+        <p class="opp-card-text">Ann Arbor has one of Michigan's highest LGBTQ+ populations. No other local design-build firm explicitly claims this — a meaningful, loyal client segment going unserved.</p>
+        <div class="opp-card-tag">Identity · Underserved Market</div>
+      </div>
+      <div class="opp-card" data-num="6">
+        <div class="opp-card-title">Commercial + Residential Range</div>
+        <p class="opp-card-text">Small World Coffee (Ann Arbor's beloved community cafe) and Moby's NYC Loft prove a range of work — residential to commercial, local to national — that no local competitor can match. This breadth is aspirational and completely undermarketed.</p>
+        <div class="opp-card-tag">Portfolio Depth · High Prestige</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Conclusion -->
+<div class="conclusion">
+  <h2>The Verdict:<br><em>The Story Is Already There.</em></h2>
+  <div class="divider"></div>
+  <p>Oak Leaf Design Build has the most distinctive founder story, the widest project range, the deepest design philosophy, and the most honest pricing of any competitor in Ann Arbor. The gap isn't in the work — it's in the website. A new site doesn't need to invent the brand; it needs to finally show it.</p>
+  <div class="conclusion-grid">
+    <div class="conclusion-stat">
+      <span class="conclusion-stat-num">40+</span>
+      <div class="conclusion-stat-label">Years in Ann Arbor</div>
+    </div>
+    <div class="conclusion-stat">
+      <span class="conclusion-stat-num">10+</span>
+      <div class="conclusion-stat-label">Named Portfolio Projects</div>
+    </div>
+    <div class="conclusion-stat">
+      <span class="conclusion-stat-num">6</span>
+      <div class="conclusion-stat-label">Uncontested Brand Positions</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

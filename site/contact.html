@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Oak Leaf Design Build | Schedule a Free Consultation — Ann Arbor</title>
+  <meta name="description" content="Start your project with a free consultation. Call 734-249-9882 or fill out our form. Oak Leaf Design Build, 1240 Jewett, Ann Arbor, Michigan 48104." />
+  <meta property="og:title" content="Contact Oak Leaf Design Build" />
+  <meta property="og:description" content="Schedule a free consultation. 734-249-9882. 1240 Jewett, Ann Arbor." />
+  <link rel="canonical" href="https://oakleafdesignbuild.com/contact.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Oak Leaf Design Build",
+    "mainEntity": {
+      "@type": "GeneralContractor",
+      "name": "Oak Leaf Design Build",
+      "telephone": "+17342499882",
+      "email": "info@oakleafdesignbuild.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1240 Jewett",
+        "addressLocality": "Ann Arbor",
+        "addressRegion": "MI",
+        "postalCode": "48104",
+        "addressCountry": "US"
+      }
+    }
+  }
+  </script>
+
+  <style>
+    /* Nav overrides for dark background */
+    .nav .nav-link { color: rgba(232,224,208,0.75) !important; }
+    .nav .nav-link:hover { color: var(--limestone) !important; }
+    .nav .nav-phone { color: rgba(232,224,208,0.75) !important; }
+    .nav .nav-logo-name { color: #6B7A2A !important; }
+    .nav .nav-logo-sub  { color: #8B7355 !important; }
+    .nav .nav-logo-mark img {
+      filter: brightness(0) sepia(1) hue-rotate(44deg) saturate(0.7) brightness(1.23) !important;
+    }
+
+    .contact-page {
+      background: var(--charcoal);
+      min-height: 100vh;
+      padding: calc(var(--nav-height) + 80px) 24px 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .contact-header {
+      text-align: center;
+      max-width: 560px;
+      margin-bottom: 64px;
+    }
+
+    .contact-header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 5vw, 68px);
+      font-weight: 300;
+      color: var(--limestone);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .contact-header h1 em {
+      font-style: italic;
+      color: var(--harvest);
+    }
+
+    .contact-header p {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(232,224,208,0.52);
+      line-height: 1.75;
+    }
+
+    /* ── Form ── */
+    .contact-form {
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 40px;
+    }
+
+    .form-field { display: flex; flex-direction: column; gap: 10px; }
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-label {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--limestone);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(232,224,208,0.18);
+      padding: 10px 0;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+      width: 100%;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: rgba(232,224,208,0.25); }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus { border-bottom-color: var(--harvest); }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e8e0d0' stroke-opacity='0.4' stroke-width='1.5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+      padding-right: 24px;
+      cursor: pointer;
+      color: rgba(232,224,208,0.35);
+    }
+
+    .form-select:focus,
+    .form-select.has-value { color: var(--limestone); }
+
+    .form-select option {
+      background: var(--charcoal);
+      color: var(--limestone);
+    }
+
+    .form-textarea { resize: none; line-height: 1.75; }
+
+    .form-submit-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(232,224,208,0.08);
+      margin-top: 8px;
+    }
+
+    .form-disclaimer {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(232,224,208,0.30);
+      line-height: 1.65;
+    }
+
+    /* ── Contact info strip below form ── */
+    .contact-info-strip {
+      max-width: 620px;
+      width: 100%;
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(232,224,208,0.08);
+      display: flex;
+      gap: 48px;
+    }
+
+    .contact-info-item {}
+
+    .contact-info-label {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .contact-info-value {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(232,224,208,0.60);
+      text-decoration: none;
+      line-height: 1.5;
+    }
+
+    a.contact-info-value:hover { color: var(--limestone); }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; gap: 32px; }
+      .form-submit-row { flex-direction: column; align-items: flex-start; }
+      .contact-info-strip { flex-direction: column; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav nav-solid" style="background: var(--charcoal); border-bottom: 1px solid rgba(232,224,208,0.08);" aria-label="Main navigation">
+  <a href="index.html" class="nav-logo" aria-label="Oak Leaf Design Build — Home">
+    <div class="nav-logo-mark">
+      <img src="assets/oakleaf_rev.png" alt="" aria-hidden="true">
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Oak Leaf</span>
+      <span class="nav-logo-sub">Design Build</span>
+    </div>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="work.html" class="nav-link">Work</a></li>
+    <li><a href="process.html" class="nav-link">Process</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="services.html" class="nav-link">Services</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:7342499882" class="nav-phone">734-249-9882</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" role="dialog" aria-label="Mobile navigation">
+  <nav class="nav-mobile-links">
+    <a href="work.html" class="nav-mobile-link">Work</a>
+    <a href="process.html" class="nav-mobile-link">Process</a>
+    <a href="about.html" class="nav-mobile-link">About</a>
+    <a href="services.html" class="nav-mobile-link">Services</a>
+    <a href="contact.html" class="nav-mobile-link">Contact</a>
+  </nav>
+  <div class="nav-mobile-contact">
+    <a href="tel:7342499882" style="display:block;color:inherit;">734-249-9882</a>
+  </div>
+</div>
+
+<!-- Contact Page -->
+<main id="main-content">
+  <div class="contact-page">
+
+    <div class="contact-header">
+      <h1>Let's <em>begin.</em></h1>
+      <p>The first conversation costs nothing. Bring your drawings, your photos, your ideas, or just your questions.</p>
+    </div>
+
+    <form class="contact-form" novalidate aria-label="Project inquiry form">
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label class="form-label" for="first-name">First Name</label>
+          <input class="form-input" type="text" id="first-name" name="first_name"
+            placeholder="Jane" required autocomplete="given-name" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="last-name">Last Name</label>
+          <input class="form-input" type="text" id="last-name" name="last_name"
+            placeholder="Smith" required autocomplete="family-name" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-input" type="email" id="email" name="email"
+            placeholder="jane@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="phone">Phone</label>
+          <input class="form-input" type="tel" id="phone" name="phone"
+            placeholder="734-000-0000" autocomplete="tel" />
+        </div>
+
+        <div class="form-field full">
+          <label class="form-label" for="project-type">Project Type</label>
+          <select class="form-select" id="project-type" name="project_type"
+            onchange="this.classList.add('has-value')">
+            <option value="" disabled selected>Select a project type</option>
+            <option value="kitchen">Kitchen Remodel</option>
+            <option value="bathroom">Bathroom Renovation</option>
+            <option value="addition">Home Addition</option>
+            <option value="full-renovation">Full Home Renovation</option>
+            <option value="commercial">Commercial Space</option>
+            <option value="other">Other / Not Sure Yet</option>
+          </select>
+        </div>
+
+        <div class="form-field full">
+          <label class="form-label" for="description">Tell us about your project</label>
+          <textarea class="form-textarea" id="description" name="description"
+            placeholder="A rough idea is enough to start." required rows="5"></textarea>
+        </div>
+
+        <div class="form-submit-row">
+          <p class="form-disclaimer">We respond within one business day.<br>The initial consultation is always free.</p>
+          <button type="submit" class="btn btn-primary">
+            <span class="btn-text">Send Message</span>
+            <span class="btn-arrow" aria-hidden="true">&#8594;</span>
+          </button>
+        </div>
+
+      </div>
+    </form>
+
+    <div class="contact-info-strip" aria-label="Contact details">
+      <div class="contact-info-item">
+        <span class="contact-info-label">Phone</span>
+        <a href="tel:7342499882" class="contact-info-value">734-249-9882</a>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-label">Email</span>
+        <a href="mailto:info@oakleafdesignbuild.com" class="contact-info-value">info@oakleafdesignbuild.com</a>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-label">Studio</span>
+        <address class="contact-info-value" style="font-style:normal;">1240 Jewett<br>Ann Arbor, MI 48104</address>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/main.js" defer></script>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}</style>
+</body>
+</html>

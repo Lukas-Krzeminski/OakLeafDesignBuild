@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Sitemap & Design Spec — Oak Leaf Design Build</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep-olive:  #2C3A1E;
+      --charcoal:    #1A1F14;
+      --limestone:   #E8E0D0;
+      --parchment:   #F5F1EA;
+      --bronze:      #8B7355;
+      --harvest:     #6B7A2A;
+      --ink:         #2A2A24;
+      --white:       #FFFFFF;
+      --warn:        #C0392B;
+      --ok:          #27AE60;
+      --amber:       #E67E22;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--parchment);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* ── COVER ── */
+    .cover {
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 80px 60px;
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 80%, rgba(44,58,30,0.5) 0%, transparent 60%);
+    }
+    .cover-inner { position: relative; z-index: 1; max-width: 900px; }
+    .cover-eyebrow {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--bronze); margin-bottom: 20px;
+    }
+    .cover h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 68px);
+      font-weight: 300; line-height: 1.1;
+      color: var(--limestone); margin-bottom: 20px;
+    }
+    .cover h1 em { font-style: italic; color: var(--white); }
+    .cover-desc { font-size: 16px; color: rgba(255,255,255,0.55); max-width: 560px; }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--deep-olive);
+      padding: 40px 60px;
+      display: flex; gap: 48px; flex-wrap: wrap;
+    }
+    .toc a {
+      color: var(--limestone); text-decoration: none;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .toc a:hover { color: var(--white); }
+    .toc-label {
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--bronze); margin-right: 12px;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .page { max-width: 1200px; margin: 0 auto; padding: 80px 40px; }
+    .chapter { margin-bottom: 100px; scroll-margin-top: 40px; }
+    .chapter-header {
+      display: flex; align-items: baseline; gap: 20px;
+      border-bottom: 1px solid var(--limestone);
+      padding-bottom: 16px; margin-bottom: 40px;
+    }
+    .chapter-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px; font-weight: 300;
+      color: var(--limestone); line-height: 1; flex-shrink: 0;
+    }
+    .chapter-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 400;
+      color: var(--deep-olive); line-height: 1.2;
+    }
+    .chapter-sub {
+      font-size: 14px; color: rgba(42,42,36,0.6);
+      font-weight: 300; margin-top: 4px;
+    }
+
+    /* ── DESIGN SYSTEM ── */
+    .ds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .ds-card { background: var(--white); border: 1px solid var(--limestone); padding: 32px; }
+    .ds-card-title {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--bronze); margin-bottom: 20px;
+    }
+
+    /* Colors */
+    .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .color-swatch { }
+    .color-block {
+      height: 72px; border-radius: 2px;
+      border: 1px solid rgba(0,0,0,0.06); margin-bottom: 10px;
+    }
+    .color-name { font-size: 12px; font-weight: 500; color: var(--ink); }
+    .color-hex { font-size: 11px; color: var(--bronze); font-family: monospace; }
+    .color-role { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(42,42,36,0.5); margin-top: 2px; }
+
+    /* Typography */
+    .type-stack { display: flex; flex-direction: column; gap: 24px; }
+    .type-sample { border-bottom: 1px solid var(--parchment); padding-bottom: 20px; }
+    .type-sample:last-child { border-bottom: none; padding-bottom: 0; }
+    .type-sample-preview { line-height: 1.1; margin-bottom: 8px; }
+    .type-sample-meta { display: flex; gap: 20px; flex-wrap: wrap; }
+    .type-meta-item { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bronze); }
+
+    /* Spacing */
+    .spacing-grid { display: flex; flex-direction: column; gap: 12px; }
+    .spacing-row { display: flex; align-items: center; gap: 16px; }
+    .spacing-label { font-size: 11px; font-family: monospace; color: var(--bronze); width: 60px; flex-shrink: 0; }
+    .spacing-bar { height: 8px; background: var(--deep-olive); border-radius: 1px; }
+    .spacing-value { font-size: 11px; color: rgba(42,42,36,0.6); }
+
+    /* Animation */
+    .anim-list { display: flex; flex-direction: column; gap: 16px; }
+    .anim-item {
+      background: var(--parchment); padding: 16px 20px;
+      border-left: 3px solid var(--harvest);
+    }
+    .anim-name { font-size: 13px; font-weight: 500; color: var(--deep-olive); margin-bottom: 4px; }
+    .anim-desc { font-size: 12px; color: rgba(42,42,36,0.7); line-height: 1.5; }
+    .anim-code { font-size: 11px; font-family: monospace; color: var(--bronze); margin-top: 6px; }
+
+    /* ── SITEMAP TREE ── */
+    .sitemap-tree { display: flex; flex-direction: column; gap: 8px; margin-bottom: 40px; }
+    .site-node {
+      background: var(--white); border: 1px solid var(--limestone);
+      padding: 16px 20px; cursor: pointer;
+      position: relative;
+    }
+    .site-node.root { background: var(--deep-olive); color: var(--white); border-color: var(--deep-olive); }
+    .site-node.page-node { margin-left: 32px; border-left: 3px solid var(--limestone); }
+    .site-node.section-node { margin-left: 64px; border-left: 3px solid var(--limestone); background: var(--parchment); }
+    .site-node-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .site-node-name { font-size: 14px; font-weight: 500; }
+    .site-node.root .site-node-name { color: var(--limestone); font-family: 'Cormorant Garamond', serif; font-size: 18px; }
+    .site-node-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .site-tag {
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 1px;
+    }
+    .tag-page { background: rgba(44,58,30,0.1); color: var(--deep-olive); }
+    .tag-section { background: rgba(139,115,85,0.12); color: var(--bronze); }
+    .tag-cta { background: rgba(107,122,42,0.15); color: var(--harvest); }
+    .tag-seo { background: rgba(230,126,34,0.1); color: var(--amber); }
+
+    /* ── PAGE BLUEPRINTS ── */
+    .blueprints { display: flex; flex-direction: column; gap: 48px; }
+    .blueprint {
+      background: var(--white);
+      border: 1px solid var(--limestone);
+      overflow: hidden;
+    }
+    .blueprint-header {
+      display: grid; grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 20px;
+      padding: 24px 32px;
+      background: var(--deep-olive); color: var(--white);
+    }
+    .blueprint-page-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 300;
+      color: rgba(255,255,255,0.25); line-height: 1;
+    }
+    .blueprint-page-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-weight: 400;
+      color: var(--limestone);
+    }
+    .blueprint-route {
+      font-family: monospace; font-size: 12px;
+      color: rgba(255,255,255,0.4); text-align: right;
+    }
+    .blueprint-goal {
+      padding: 16px 32px;
+      background: rgba(107,122,42,0.08);
+      border-bottom: 1px solid var(--limestone);
+      font-size: 13px; color: var(--deep-olive);
+    }
+    .blueprint-goal strong { font-weight: 500; }
+    .blueprint-body {
+      display: grid; grid-template-columns: 1fr 320px;
+    }
+    .blueprint-sections { padding: 32px; border-right: 1px solid var(--limestone); }
+    .blueprint-sidebar { padding: 32px; background: var(--parchment); }
+    .blueprint-sidebar-title {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--bronze); margin-bottom: 16px;
+    }
+
+    .section-list { display: flex; flex-direction: column; gap: 0; }
+    .section-item {
+      border-bottom: 1px solid var(--parchment);
+      padding: 16px 0;
+    }
+    .section-item:last-child { border-bottom: none; }
+    .section-item-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+    .section-item-num {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--deep-olive); color: var(--white);
+      font-size: 11px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .section-item-name { font-size: 14px; font-weight: 500; color: var(--deep-olive); }
+    .section-item-desc { font-size: 13px; color: rgba(42,42,36,0.7); line-height: 1.5; padding-left: 36px; }
+    .section-item-tags { padding-left: 36px; margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Sidebar elements */
+    .sidebar-block { margin-bottom: 28px; }
+    .sidebar-block-title {
+      font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--bronze); margin-bottom: 10px;
+    }
+    .sidebar-block ul { list-style: none; padding: 0; }
+    .sidebar-block li {
+      font-size: 12px; color: rgba(42,42,36,0.8);
+      padding: 5px 0; border-bottom: 1px solid var(--limestone);
+      display: flex; gap: 8px; align-items: flex-start;
+    }
+    .sidebar-block li:last-child { border-bottom: none; }
+    .sidebar-block li::before { content: '→'; color: var(--harvest); flex-shrink: 0; }
+    .sidebar-cta {
+      background: var(--deep-olive); color: var(--white);
+      padding: 12px 16px; text-align: center;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .sidebar-seo-kw {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .kw-tag {
+      font-size: 10px; background: var(--limestone);
+      color: var(--ink); padding: 3px 8px;
+      border-radius: 1px;
+    }
+
+    /* ── HERO SPEC ── */
+    .hero-spec {
+      background: var(--charcoal); color: var(--white);
+      padding: 48px; margin-bottom: 48px;
+    }
+    .hero-spec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 300;
+      color: var(--limestone); margin-bottom: 24px;
+    }
+    .hero-spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .hero-spec-col-title {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--bronze); margin-bottom: 12px;
+    }
+    .hero-spec ul { list-style: none; padding: 0; }
+    .hero-spec li {
+      font-size: 13px; color: rgba(255,255,255,0.7);
+      padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; gap: 10px;
+    }
+    .hero-spec li::before { content: '–'; color: var(--bronze); flex-shrink: 0; }
+    .hero-spec li:last-child { border-bottom: none; }
+    .hero-scroll-diagram {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 24px; margin-top: 32px;
+      display: flex; gap: 24px; align-items: center;
+    }
+    .scroll-phase {
+      flex: 1; text-align: center;
+    }
+    .scroll-phase-icon {
+      font-size: 28px; margin-bottom: 8px; display: block;
+    }
+    .scroll-phase-label { font-size: 11px; color: var(--bronze); letter-spacing: 0.1em; text-transform: uppercase; }
+    .scroll-phase-desc { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+    .scroll-arrow { font-size: 20px; color: rgba(255,255,255,0.15); flex-shrink: 0; }
+
+    /* ── GSAP SPEC ── */
+    .gsap-table {
+      width: 100%; border-collapse: collapse; font-size: 13px;
+    }
+    .gsap-table thead tr { background: var(--deep-olive); color: var(--white); }
+    .gsap-table thead th {
+      padding: 12px 16px; text-align: left;
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+    }
+    .gsap-table tbody tr { border-bottom: 1px solid var(--limestone); }
+    .gsap-table tbody tr:hover { background: rgba(232,224,208,0.4); }
+    .gsap-table td { padding: 12px 16px; vertical-align: top; }
+    .gsap-table td:first-child { font-weight: 500; color: var(--deep-olive); }
+    .gsap-code { font-family: monospace; font-size: 11px; color: var(--bronze); }
+
+    /* ── NOTES ── */
+    .note {
+      background: rgba(139,115,85,0.08); border-left: 3px solid var(--bronze);
+      padding: 16px 20px; margin-top: 24px;
+    }
+    .note-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bronze); margin-bottom: 6px; }
+    .note-text { font-size: 13px; color: rgba(42,42,36,0.8); line-height: 1.6; }
+
+    /* ── SEO MASTER ── */
+    .seo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .seo-page-card { background: var(--white); border: 1px solid var(--limestone); padding: 24px; }
+    .seo-page-name { font-weight: 500; color: var(--deep-olive); margin-bottom: 12px; font-size: 15px; }
+    .seo-row { display: flex; gap: 10px; margin-bottom: 8px; }
+    .seo-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bronze); min-width: 80px; flex-shrink: 0; margin-top: 1px; }
+    .seo-value { font-size: 12px; color: rgba(42,42,36,0.8); }
+
+    /* ── STATUS BAR ── */
+    .status-bar {
+      background: var(--deep-olive); color: var(--limestone);
+      padding: 20px 40px; display: flex; gap: 32px; flex-wrap: wrap;
+      font-size: 12px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .status-item { display: flex; gap: 8px; align-items: center; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .status-dot.pending { background: var(--amber); }
+    .status-dot.needs-content { background: var(--warn); }
+    .status-dot.review { background: var(--ok); }
+
+    @media (max-width: 900px) {
+      .blueprint-body { grid-template-columns: 1fr; }
+      .blueprint-sidebar { border-top: 1px solid var(--limestone); }
+      .ds-grid { grid-template-columns: 1fr; }
+      .color-grid { grid-template-columns: repeat(3, 1fr); }
+      .seo-grid { grid-template-columns: 1fr; }
+      .hero-spec-grid { grid-template-columns: 1fr; }
+      .cover { padding: 48px 24px; }
+      .toc { padding: 28px 24px; }
+      .page { padding: 48px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Oak Leaf Design Build · Ann Arbor, MI · Full Site Plan for Review</div>
+    <h1>Complete Sitemap<br>& <em>Design Specification</em></h1>
+    <p class="cover-desc">Every page. Every section. Every color, font, animation, CTA, and SEO field. Review and annotate before build begins. Nothing gets built that you haven't approved.</p>
+  </div>
+</div>
+
+<!-- ══════════ TOC ══════════ -->
+<div class="toc">
+  <span class="toc-label">Jump to:</span>
+  <a href="#design-system">Design System</a>
+  <a href="#sitemap-tree">Site Architecture</a>
+  <a href="#hero-spec">Hero Animation Spec</a>
+  <a href="#page-blueprints">Page Blueprints</a>
+  <a href="#animations">Animation Library</a>
+  <a href="#seo">SEO Master Plan</a>
+  <a href="#components">Components</a>
+  <a href="#notes">Editor Notes</a>
+</div>
+
+<div class="page">
+
+<!-- ══════════════════════════════════════════════════════
+     CHAPTER 1 — DESIGN SYSTEM
+══════════════════════════════════════════════════════ -->
+<div class="chapter" id="design-system">
+  <div class="chapter-header">
+    <div class="chapter-num">01</div>
+    <div>
+      <div class="chapter-title">Design System</div>
+      <div class="chapter-sub">Colors · Typography · Spacing · Component Rules</div>
+    </div>
+  </div>
+
+  <!-- Colors -->
+  <div class="ds-card" style="margin-bottom: 24px;">
+    <div class="ds-card-title">Color Palette — Full Specification</div>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="color-block" style="background:#2C3A1E;"></div>
+        <div class="color-name">Deep Olive</div>
+        <div class="color-hex">#2C3A1E</div>
+        <div class="color-role">Primary · Nav · Headlines · Dark sections</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-block" style="background:#1A1F14;"></div>
+        <div class="color-name">Charcoal</div>
+        <div class="color-hex">#1A1F14</div>
+        <div class="color-role">Near-black · Footer · Dark overlays</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-block" style="background:#6B7A2A;"></div>
+        <div class="color-name">Harvest</div>
+        <div class="color-hex">#6B7A2A</div>
+        <div class="color-role">CTA Buttons · Active states · Accents</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-block" style="background:#8B7355;"></div>
+        <div class="color-name">Bronze</div>
+        <div class="color-hex">#8B7355</div>
+        <div class="color-role">Labels · Dividers · Secondary accents</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-block" style="background:#E8E0D0;"></div>
+        <div class="color-name">Limestone</div>
+        <div class="color-hex">#E8E0D0</div>
+        <div class="color-role">Light text on dark · Borders · Dividers</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-block" style="background:#F5F1EA;"></div>
+        <div class="color-name">Parchment</div>
+        <div class="color-hex">#F5F1EA</div>
+        <div class="color-role">Page background · Card fills · Light sections</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-block" style="background:#2A2A24;"></div>
+        <div class="color-name">Ink</div>
+        <div class="color-hex">#2A2A24</div>
+        <div class="color-role">Body text · Warm dark (not pure black)</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-block" style="background:#FFFFFF; border: 1px solid #E8E0D0;"></div>
+        <div class="color-name">White</div>
+        <div class="color-hex">#FFFFFF</div>
+        <div class="color-role">Cards · Overlays · Pure white moments</div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top: 32px;">
+      <div class="note-label">Editor Note — Colors</div>
+      <div class="note-text">The olive greens (#2C3A1E and #6B7A2A) ARE the brand. They reference the "Oak Leaf" name literally and differentiate from every blue-heavy competitor in the market. Do not swap these for blues. The warm stone tones (limestone, parchment, bronze) create a natural materials palette that reinforces the sustainability brand pillar. Use charcoal (#1A1F14) for dark sections — never pure #000000.</div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div class="ds-card" style="margin-bottom: 24px;">
+    <div class="ds-card-title">Typography System</div>
+    <div class="type-stack">
+      <div class="type-sample">
+        <div class="type-sample-preview" style="font-family:'Cormorant Garamond',serif; font-size:64px; font-weight:600; color:#2C3A1E; line-height:1;">Display H1</div>
+        <div class="type-sample-meta">
+          <div class="type-meta-item">Font: Cormorant Garamond</div>
+          <div class="type-meta-item">Weight: 600 SemiBold</div>
+          <div class="type-meta-item">Size: 72–120px (fluid)</div>
+          <div class="type-meta-item">Use: Hero headlines, page titles</div>
+        </div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample-preview" style="font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:400; color:#2C3A1E; line-height:1.2;">Section Heading H2</div>
+        <div class="type-sample-meta">
+          <div class="type-meta-item">Font: Cormorant Garamond</div>
+          <div class="type-meta-item">Weight: 400 Regular</div>
+          <div class="type-meta-item">Size: 42–56px</div>
+          <div class="type-meta-item">Use: Section titles</div>
+        </div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample-preview" style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; font-style:italic; color:#8B7355; line-height:1.3;">Sub-heading & Pull Quote H3</div>
+        <div class="type-sample-meta">
+          <div class="type-meta-item">Font: Cormorant Garamond</div>
+          <div class="type-meta-item">Weight: 300 Light Italic</div>
+          <div class="type-meta-item">Size: 24–32px</div>
+          <div class="type-meta-item">Use: Sub-heads, pull quotes, testimonials</div>
+        </div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample-preview" style="font-family:'DM Sans',sans-serif; font-size:17px; font-weight:400; color:#2A2A24; line-height:1.7;">Body text — DM Sans Regular at 17–18px. Used for all paragraph copy, descriptions, and process text. Line height 1.7 for comfortable reading across all screen sizes.</div>
+        <div class="type-sample-meta">
+          <div class="type-meta-item">Font: DM Sans</div>
+          <div class="type-meta-item">Weight: 400 Regular</div>
+          <div class="type-meta-item">Size: 17–18px</div>
+          <div class="type-meta-item">Line-height: 1.7</div>
+        </div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample-preview" style="font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:#8B7355;">SECTION LABEL / EYEBROW</div>
+        <div class="type-sample-meta">
+          <div class="type-meta-item">Font: DM Sans</div>
+          <div class="type-meta-item">Weight: 500 Medium</div>
+          <div class="type-meta-item">Size: 10–12px</div>
+          <div class="type-meta-item">Letter-spacing: 0.18em · ALL CAPS</div>
+          <div class="type-meta-item">Use: Category labels, nav, badges</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <div class="note-label">Editor Note — Typography</div>
+      <div class="note-text">Cormorant Garamond differentiates Oak Leaf from every competitor who uses Inter, Montserrat, or Proxima Nova. Its high-contrast strokes evoke architectural drawings and art school. Both fonts are Google Fonts (free). The BenchNine from the existing brand can be retained for nav items only — it creates a subtle continuity bridge for returning visitors.</div>
+    </div>
+  </div>
+
+  <!-- Spacing -->
+  <div class="ds-grid">
+    <div class="ds-card">
+      <div class="ds-card-title">Spacing Scale</div>
+      <div class="spacing-grid">
+        <div class="spacing-row"><div class="spacing-label">xs — 8px</div><div class="spacing-bar" style="width:8px;"></div><div class="spacing-value">Icon gaps, badge padding</div></div>
+        <div class="spacing-row"><div class="spacing-label">sm — 16px</div><div class="spacing-bar" style="width:16px;"></div><div class="spacing-value">Inline spacing, tight sections</div></div>
+        <div class="spacing-row"><div class="spacing-label">md — 24px</div><div class="spacing-bar" style="width:24px;"></div><div class="spacing-value">Card padding, list gaps</div></div>
+        <div class="spacing-row"><div class="spacing-label">lg — 40px</div><div class="spacing-bar" style="width:40px;"></div><div class="spacing-value">Section headers, form spacing</div></div>
+        <div class="spacing-row"><div class="spacing-label">xl — 64px</div><div class="spacing-bar" style="width:64px;"></div><div class="spacing-value">Between sections (mobile)</div></div>
+        <div class="spacing-row"><div class="spacing-label">2xl — 100px</div><div class="spacing-bar" style="width:100px;"></div><div class="spacing-value">Between sections (desktop)</div></div>
+        <div class="spacing-row"><div class="spacing-label">hero — 160px</div><div class="spacing-bar" style="width:140px;"></div><div class="spacing-value">Hero vertical padding</div></div>
+      </div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-card-title">Component Rules</div>
+      <div class="anim-list">
+        <div class="anim-item">
+          <div class="anim-name">Button — Primary CTA</div>
+          <div class="anim-desc">Background: #6B7A2A · Text: #FFFFFF · Padding: 16px 32px · No border radius (sharp corners signal precision/architecture) · Hover: sliding door fill from left</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Button — Secondary</div>
+          <div class="anim-desc">Border: 1.5px solid #2C3A1E · Text: #2C3A1E · Background: transparent · Hover: fill with #2C3A1E, text becomes white</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Navigation Bar</div>
+          <div class="anim-desc">Default (on hero): transparent, white text · Scrolled: white background, olive text · Sticky on scroll · Phone number always visible right side</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Cards (Project)</div>
+          <div class="anim-desc">Aspect ratio 4:3 or 16:9 · Hover: image scale 1.05, overlay fades in with project name in Cormorant Garamond italic · No border radius</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Form Fields</div>
+          <div class="anim-desc">Bottom border only (no box border) · Focus: border glows to #6B7A2A · Labels float above on focus · DM Sans 14px</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CHAPTER 2 — SITE ARCHITECTURE
+══════════════════════════════════════════════════════ -->
+<div class="chapter" id="sitemap-tree">
+  <div class="chapter-header">
+    <div class="chapter-num">02</div>
+    <div>
+      <div class="chapter-title">Site Architecture</div>
+      <div class="chapter-sub">Full URL structure · Navigation hierarchy · Page purposes</div>
+    </div>
+  </div>
+
+  <div class="sitemap-tree">
+    <div class="site-node root">
+      <div class="site-node-row">
+        <div class="site-node-name">oakleafdesignbuild.com</div>
+        <div class="site-node-tags"><span class="site-tag tag-page">Root Domain</span></div>
+      </div>
+    </div>
+
+    <!-- Home -->
+    <div class="site-node page-node">
+      <div class="site-node-row">
+        <div class="site-node-name">/ — Home</div>
+        <div class="site-node-tags">
+          <span class="site-tag tag-page">Priority 1</span>
+          <span class="site-tag tag-cta">CTA: Schedule Consultation</span>
+          <span class="site-tag tag-seo">SEO: design build ann arbor</span>
+        </div>
+      </div>
+    </div>
+    <div class="site-node section-node"><div class="site-node-name">§ Nav — transparent on hero, sticky solid on scroll</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Hero — Scroll-pinned cinematic animation (400vh tall)</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Work Marquee — horizontal scrolling project thumbnails</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Philosophy — "We build for decades, not fashion"</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Services Overview — 3 columns: Residential / Commercial / Sustainability</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Featured Projects — 2–3 full-bleed case study cards</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Process Teaser — 3 steps → link to full Process page</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Social Proof — Testimonials + stats (40yr, 10+ projects)</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ About Nick (brief) — Portrait + 1 paragraph → link to full About</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ CTA Section — dark, full-bleed: "Ready to begin?" + button</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Footer — address, phone, email, social, copyright</div></div>
+
+    <!-- Work -->
+    <div class="site-node page-node">
+      <div class="site-node-row">
+        <div class="site-node-name">/work — Portfolio</div>
+        <div class="site-node-tags">
+          <span class="site-tag tag-page">Priority 2</span>
+          <span class="site-tag tag-seo">SEO: remodeling ann arbor portfolio</span>
+        </div>
+      </div>
+    </div>
+    <div class="site-node section-node"><div class="site-node-name">§ Page Hero — "Our Work" with category filter bar</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Filter Controls — All / Residential / Commercial / Kitchen / Addition</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Masonry Project Grid — hover reveals project name</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Featured Project Spotlight — 1 full-bleed (Manor Drive or Moby's Loft)</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ CTA — "Have a project in mind?" → contact</div></div>
+
+    <!-- Project sub-pages -->
+    <div class="site-node page-node" style="margin-left: 64px;">
+      <div class="site-node-row">
+        <div class="site-node-name">/work/manor-drive — Manor Drive (Featured)</div>
+        <div class="site-node-tags"><span class="site-tag tag-page">Case Study</span><span class="site-tag tag-seo">SEO: home renovation ann arbor</span></div>
+      </div>
+    </div>
+    <div class="site-node page-node" style="margin-left: 64px;"><div class="site-node-name">/work/mobys-loft — Moby's Loft (NYC Studio)</div></div>
+    <div class="site-node page-node" style="margin-left: 64px;"><div class="site-node-name">/work/small-world-coffee — Small World Coffee (Commercial)</div></div>
+    <div class="site-node page-node" style="margin-left: 64px;"><div class="site-node-name">/work/sheehan — Sheehan Residence</div></div>
+    <div class="site-node page-node" style="margin-left: 64px;"><div class="site-node-name">/work/sic-transit — Sic Transit</div></div>
+    <div class="site-node page-node" style="margin-left: 64px;"><div class="site-node-name">/work/mid-century-reboot — Mid Century Reboot</div></div>
+    <div class="site-node page-node" style="margin-left: 64px;"><div class="site-node-name">/work/contemporary-remodel — Contemporary Remodel</div></div>
+    <div class="site-node page-node" style="margin-left: 64px;"><div class="site-node-name">/work/farm-house — Farm House</div></div>
+    <div class="site-node page-node" style="margin-left: 64px;"><div class="site-node-name">/work/yvetot-rental — Yvetot Vacation Rental</div></div>
+    <div class="site-node page-node" style="margin-left: 64px;"><div class="site-node-name">/work/kitchen-project — Kitchen Project</div></div>
+
+    <!-- Process -->
+    <div class="site-node page-node">
+      <div class="site-node-row">
+        <div class="site-node-name">/process — Our Process</div>
+        <div class="site-node-tags">
+          <span class="site-tag tag-page">Priority 2</span>
+          <span class="site-tag tag-cta">CTA: Begin the Conversation</span>
+          <span class="site-tag tag-seo">SEO: design build process ann arbor</span>
+        </div>
+      </div>
+    </div>
+    <div class="site-node section-node"><div class="site-node-name">§ Page Hero — "What to Expect" with supporting imagery</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Process Intro — philosophy statement</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Phase 1 — Initiation (No Charge) — visual step card</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Phase 2 — Schematic Design (~$500) — visual step card</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Phase 3 — Design Development ($1,500–$2,500) — visual step card</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Phase 4 — Permit/Bid Set (~$1,500) — visual step card</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Phase 5 — Construction (⅓ down payment) — visual step card</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ FAQ — 6–8 common questions answered</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Process Testimonial — one client's smooth experience story</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ CTA — "Begin the conversation" → Contact</div></div>
+
+    <!-- About -->
+    <div class="site-node page-node">
+      <div class="site-node-row">
+        <div class="site-node-name">/about — About Oak Leaf</div>
+        <div class="site-node-tags">
+          <span class="site-tag tag-page">Priority 3</span>
+          <span class="site-tag tag-seo">SEO: oak leaf design build ann arbor</span>
+        </div>
+      </div>
+    </div>
+    <div class="site-node section-node"><div class="site-node-name">§ Page Hero — candid photo of Nick at work (not posed)</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Nick's Story — full narrative (art school → architecture → builder)</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Philosophy — 4 principles: Build for decades / Both sides of the wall / Reuse over replace / Honesty always</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Background Timeline — visual timeline: art school → Ann Arbor → projects</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Sustainability Ethic — reuse, natural materials, waste reduction section</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ LGBT-Affirming Statement — tasteful, proud, explicit paragraph</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Ann Arbor Roots — 40+ years, community, 925 sq ft house story</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ CTA — "Talk to Nick" → Contact</div></div>
+
+    <!-- Services -->
+    <div class="site-node page-node">
+      <div class="site-node-row">
+        <div class="site-node-name">/services — Services</div>
+        <div class="site-node-tags">
+          <span class="site-tag tag-page">Priority 3</span>
+          <span class="site-tag tag-seo">SEO: kitchen remodel ann arbor / home addition ann arbor</span>
+        </div>
+      </div>
+    </div>
+    <div class="site-node section-node"><div class="site-node-name">§ Page Hero — "What We Build"</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Residential — Kitchens, Baths, Additions, Full Remodels</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Commercial — Cafes, Studios, Retail, Hospitality</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ New Construction — Custom homes, infill</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Sustainability Services — reuse, natural materials, green practices</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Service Area — Ann Arbor, Ypsilanti, Saline, Chelsea, SE Michigan</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ CTA — "Discuss your project" → Contact</div></div>
+
+    <!-- Contact -->
+    <div class="site-node page-node">
+      <div class="site-node-row">
+        <div class="site-node-name">/contact — Contact</div>
+        <div class="site-node-tags">
+          <span class="site-tag tag-page">Priority 1</span>
+          <span class="site-tag tag-cta">Goal: Form submission or call</span>
+          <span class="site-tag tag-seo">SEO: home remodeling consultation ann arbor</span>
+        </div>
+      </div>
+    </div>
+    <div class="site-node section-node"><div class="site-node-name">§ Page Hero — "Let's Begin" — warm, minimal</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Contact Methods — Phone 734-249-9882 / Email / Address</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Consultation Form — Name / Email / Phone / Project type / Description / Timeline / How did you hear?</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ What Happens Next — 3 bullets: call within 1 day / in-home consult / no charge for initial conversation</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Map — Google Maps embed: 1240 Jewett, Ann Arbor</div></div>
+    <div class="site-node section-node"><div class="site-node-name">§ Quick FAQ — 3–4 cost/timeline questions answered</div></div>
+
+    <!-- Utility -->
+    <div class="site-node page-node">
+      <div class="site-node-row">
+        <div class="site-node-name">/404 — Not Found</div>
+        <div class="site-node-tags"><span class="site-tag tag-page">Utility</span></div>
+      </div>
+    </div>
+    <div class="site-node page-node">
+      <div class="site-node-row">
+        <div class="site-node-name">/privacy — Privacy Policy</div>
+        <div class="site-node-tags"><span class="site-tag tag-page">Legal</span></div>
+      </div>
+    </div>
+    <div class="site-node page-node">
+      <div class="site-node-row">
+        <div class="site-node-name">/sitemap.xml — XML Sitemap</div>
+        <div class="site-node-tags"><span class="site-tag tag-seo">SEO</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="note-label">Editor Note — Site Architecture</div>
+    <div class="note-text">Future phases should add: /blog (SEO content machine — this is how Meadowlark owns Google), /testimonials (dedicated social proof page), and individual service pages like /services/kitchen-remodeling-ann-arbor for local SEO landing pages. These are Phase 2 — not blocking launch, but should be planned from day one so the URL structure supports them.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CHAPTER 3 — HERO ANIMATION SPEC
+══════════════════════════════════════════════════════ -->
+<div class="chapter" id="hero-spec">
+  <div class="chapter-header">
+    <div class="chapter-num">03</div>
+    <div>
+      <div class="chapter-title">Hero Animation Specification</div>
+      <div class="chapter-sub">Scroll-driven 3D construction journey &mdash; built with /3d-animation-creator + /image-generator (Phase 2)</div>
+    </div>
+  </div>
+
+  <div class="hero-spec">
+    <div class="hero-spec-title">Scroll-Driven Construction Journey &mdash; Full Technical Spec</div>
+
+    <div style="background: rgba(107,122,42,0.2); border-left: 3px solid var(--harvest); padding: 16px 20px; margin-bottom: 28px;">
+      <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--harvest); margin-bottom:6px;">Build Method &mdash; Phase 2</div>
+      <div style="font-size:13px; color:rgba(255,255,255,0.85); line-height:1.6;">This hero will be built using the <strong style="color:var(--limestone);">/image-generator</strong> skill (to generate the 3D rendered frame sequence of the construction journey) and the <strong style="color:var(--limestone);">/3d-animation-creator</strong> skill (to build the scroll-driven canvas animation that plays those frames on scroll). Both skills are invoked in a later phase after sitemap is approved and the reference video is provided.</div>
+    </div>
+
+    <div class="hero-spec-grid">
+      <div>
+        <div class="hero-spec-col-title">Video Journey &mdash; 5 Stages</div>
+        <ul>
+          <li><strong>Stage 1 &mdash; The Finished House:</strong> Page loads on a wide, cinematic shot of the completed home. Golden hour light. This is the emotional destination &mdash; the &quot;after.&quot; Nav is transparent, white text over the image.</li>
+          <li><strong>Stage 2 &mdash; Transform to Blueprint:</strong> As the user begins scrolling, the house dissolves and morphs into its architectural drawings &mdash; blueprint lines draw themselves over the fading house, still sitting on the same ground plane. The world becomes a schematic.</li>
+          <li><strong>Stage 3 &mdash; Ground Breaks:</strong> Blueprint lines dissolve to bare earth. Construction equipment appears. A full construction site materializes &mdash; framing, workers, tools, materials staged. The transformation begins.</li>
+          <li><strong>Stage 4 &mdash; Building Up:</strong> The house rises from its foundation. Framing to structure to exterior cladding to windows to roof. Scroll = time-lapse construction. Every scroll pixel advances the build.</li>
+          <li><strong>Stage 5 &mdash; Reveal + Push In:</strong> The finished house reappears. Camera slowly pushes toward the front door or a key window &mdash; the final reveal of the interior. &quot;Home&quot; label and CTA button appear. Pin releases, rest of page scrolls normally.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="hero-spec-col-title">Scroll-Triggered Text Overlays</div>
+        <ul>
+          <li><strong>Position:</strong> All text anchored to the bottom-left of the viewport. Flows in upward from below the screen edge as scroll progresses. Never centered &mdash; editorial, cinematic, understated.</li>
+          <li><strong>&quot;From <em>Concept</em>&quot;</strong> &mdash; triggers at Stage 2 (blueprint moment). &quot;Concept&quot; in large cursive/script font (Pinyon Script, ~100px, white). &quot;From&quot; in DM Sans caps sits above it. Description beneath: &quot;Every project begins with a sketch and a conversation.&quot;</li>
+          <li><strong>&quot;To <em>Procurement</em>&quot;</strong> &mdash; triggers at Stage 3 (ground break). Description: &quot;We source natural, quality materials before a nail is driven.&quot;</li>
+          <li><strong>&quot;Through <em>Building</em>&quot;</strong> &mdash; triggers at Stage 4 start (framing begins). Description: &quot;Our crew brings decades of craft to every structural decision.&quot;</li>
+          <li><strong>&quot;Into <em>Finishes</em>&quot;</strong> &mdash; triggers late Stage 4 (exterior and roof). Description: &quot;The choices that make a space uniquely and permanently yours.&quot;</li>
+          <li><strong>&quot;And <em>Home</em>&quot;</strong> &mdash; triggers at Stage 5 (final reveal). Description: &quot;The moment a house becomes your home.&quot; CTA button fades in beneath: &quot;Schedule a Consultation &rarr;&quot;</li>
+          <li><strong>Exit behavior:</strong> Each label fades out before the next enters. Never two labels visible simultaneously. Clean, singular focus at each stage.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero-scroll-diagram">
+      <div class="scroll-phase">
+        <span class="scroll-phase-icon">&#127968;</span>
+        <div class="scroll-phase-label">0% &mdash; Arrival</div>
+        <div class="scroll-phase-desc">Finished house. Golden hour light. Nav transparent. Scroll prompt at bottom center.</div>
+      </div>
+      <div class="scroll-arrow">&rarr;</div>
+      <div class="scroll-phase">
+        <span class="scroll-phase-icon">&#128208;</span>
+        <div class="scroll-phase-label">20% &mdash; Blueprint</div>
+        <div class="scroll-phase-desc">House morphs into architectural drawings on same ground plane. &quot;From Concept&quot; flows in at bottom-left.</div>
+      </div>
+      <div class="scroll-arrow">&rarr;</div>
+      <div class="scroll-phase">
+        <span class="scroll-phase-icon">&#128677;</span>
+        <div class="scroll-phase-label">40% &mdash; Ground Break</div>
+        <div class="scroll-phase-desc">Blueprint dissolves to bare earth and a full construction site. &quot;Procurement&quot; label appears.</div>
+      </div>
+      <div class="scroll-arrow">&rarr;</div>
+      <div class="scroll-phase">
+        <span class="scroll-phase-icon">&#128296;</span>
+        <div class="scroll-phase-label">65% &mdash; Building</div>
+        <div class="scroll-phase-desc">House rises frame by frame on scroll. &quot;Building&quot; then &quot;Finishes&quot; labels sequence through.</div>
+      </div>
+      <div class="scroll-arrow">&rarr;</div>
+      <div class="scroll-phase">
+        <span class="scroll-phase-icon">&#10024;</span>
+        <div class="scroll-phase-label">100% &mdash; Home</div>
+        <div class="scroll-phase-desc">Finished house. Camera pushes in. &quot;And Home&quot; label + CTA button appear. Pin releases.</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <div class="hero-spec-col-title" style="color: var(--bronze);">Typography Spec &mdash; Scroll Label Overlays</div>
+      <ul>
+        <li><strong>Pre-word connector</strong> (&quot;From&quot;, &quot;To&quot;, &quot;Through&quot;, &quot;Into&quot;, &quot;And&quot;): DM Sans 300, 13px, white 55% opacity, letter-spacing 0.2em, all-caps. Sits just above the script word.</li>
+        <li><strong>Script/Cursive word</strong> (&quot;Concept&quot;, &quot;Procurement&quot;, &quot;Building&quot;, &quot;Finishes&quot;, &quot;Home&quot;): Pinyon Script (Google Fonts), 90&ndash;120px, white. Large, handwritten, craft-like. Alternatives: Great Vibes or Corinthia (confirm with Lukas).</li>
+        <li><strong>Description line</strong>: DM Sans 300, 15px, white 60% opacity, max-width 300px, line-height 1.5. Appears 200ms after script word, with a slight upward stagger (translateY 20px &rarr; 0).</li>
+        <li><strong>Animation in</strong>: Each text group translateY(40px)&rarr;0 + opacity 0&rarr;1, duration 0.7s, ease: power2.out (GSAP ScrollTrigger).</li>
+        <li><strong>Animation out</strong>: opacity 1&rarr;0, duration 0.35s. Fires at 80% through the label&apos;s scroll window, before the next label enters.</li>
+        <li><strong>CTA button</strong>: Only appears at &quot;Home&quot; stage (100% scroll progress). Harvest green fill, sliding-door hover effect, same component as rest of site.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="note-label">Production Notes &mdash; Hero Build Sequence</div>
+    <div class="note-text">
+      <strong>Step 1 &mdash; Reference Video (Lukas to provide):</strong> Lukas will share a reference video showing the construction journey stages he is envisioning. This will inform the 3D render style and camera angles used in frame generation.<br><br>
+      <strong>Step 2 &mdash; Frame Generation (/image-generator):</strong> Use the /image-generator skill to create the 3D rendered frame sequence: finished house, house-to-blueprint morph frames, construction site stages, building progression frames, and the final interior reveal.<br><br>
+      <strong>Step 3 &mdash; Scroll Animation (/3d-animation-creator):</strong> Use the /3d-animation-creator skill to assemble the scroll-driven canvas animation. The canvas scrubs through rendered frames based on scroll position, giving precise 60fps control with no video buffering issues.<br><br>
+      <strong>Script font to confirm:</strong> Pinyon Script (Google Fonts) is the current recommendation. Alternatives: Corinthia or Licorice. Lukas to confirm preferred style before build.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CHAPTER 4 — PAGE BLUEPRINTS
+══════════════════════════════════════════════════════ -->
+<div class="chapter" id="page-blueprints">
+  <div class="chapter-header">
+    <div class="chapter-num">04</div>
+    <div>
+      <div class="chapter-title">Page Blueprints</div>
+      <div class="chapter-sub">Section-by-section specifications for every page</div>
+    </div>
+  </div>
+
+  <div class="blueprints">
+
+    <!-- HOME -->
+    <div class="blueprint">
+      <div class="blueprint-header">
+        <div class="blueprint-page-num">01</div>
+        <div>
+          <div class="blueprint-page-name">Home — index.html</div>
+          <div style="font-size:12px; color:rgba(232,224,208,0.5); margin-top:4px;">First impression, brand identity, lead generation entry point</div>
+        </div>
+        <div class="blueprint-route">/ · index.html</div>
+      </div>
+      <div class="blueprint-goal">
+        <strong>Primary Goal:</strong> Drive "Schedule a Consultation" click. <strong>Secondary:</strong> Build enough desire through portfolio/story to justify the phone call.
+      </div>
+      <div class="blueprint-body">
+        <div class="blueprint-sections">
+          <div class="section-list">
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">1</div>
+                <div class="section-item-name">Sticky Navigation</div>
+              </div>
+              <div class="section-item-desc">Logo left · Links center (Work, Process, About, Services) · Phone + "Schedule a Consult" button right. Transparent over hero; transitions to white/olive on scroll. Mobile: hamburger menu, phone always visible.</div>
+              <div class="section-item-tags"><span class="site-tag tag-cta">Phone: 734-249-9882</span></div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">2</div>
+                <div class="section-item-name">Hero — Scroll-Pinned (400vh)</div>
+              </div>
+              <div class="section-item-desc">Full-viewport. 4 project images cross-fade on scroll with parallax drift. Headline: "Ann Arbor's Design-Forward Construction Studio" in Cormorant Garamond 600 white. Sub: "From the sketch to the final nail — one designer, one builder, one vision." CTA button: "Schedule a Consultation →" Scroll progress indicator right edge.</div>
+              <div class="section-item-tags"><span class="site-tag tag-cta">CTA: Schedule a Consultation</span><span class="site-tag tag-section">GSAP ScrollTrigger</span></div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">3</div>
+                <div class="section-item-name">Work Marquee Strip</div>
+              </div>
+              <div class="section-item-desc">Horizontal auto-scrolling strip of 10 project thumbnails (16:9 ratio, 300px wide each). Pauses on hover. Each thumbnail links to project page. Label above: "Our Work" with category count. Background: Parchment. This is a teaser — not the full portfolio.</div>
+              <div class="section-item-tags"><span class="site-tag tag-section">GSAP horizontal scroll or CSS marquee</span></div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">4</div>
+                <div class="section-item-name">Philosophy Statement</div>
+              </div>
+              <div class="section-item-desc">Dark section (Charcoal background). Large Cormorant Garamond italic pull quote: "We build for decades — not for fashion." followed by 2 paragraph explanation of the philosophy: reuse over replacement, the designer-builder advantage, honest communication. Right: abstract full-bleed image (material close-up, wood grain, stone). White text.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">5</div>
+                <div class="section-item-name">Services Overview</div>
+              </div>
+              <div class="section-item-desc">3-column grid on Parchment background. Column 1: Residential Remodeling (kitchen, bath, addition, full remodel). Column 2: Commercial Spaces (cafes, studios, retail). Column 3: Sustainable Building (reuse, natural materials, green practices). Each has an icon (line-art style), heading, 2 sentence description, and "See examples →" link. Section label: "What We Build"</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">6</div>
+                <div class="section-item-name">Featured Projects</div>
+              </div>
+              <div class="section-item-desc">2–3 large project cards, alternating layout (image left/right). Each card: full-bleed image (16:9), project name in Cormorant Garamond, type (Residential/Commercial), 1 sentence description, "View Project →" link. Suggested projects: Manor Drive + Small World Coffee (shows residential + commercial range).</div>
+              <div class="section-item-tags"><span class="site-tag tag-cta">Each card links to project page</span></div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">7</div>
+                <div class="section-item-name">Process Teaser</div>
+              </div>
+              <div class="section-item-desc">3 horizontal steps: "01 Initiate — No charge. One conversation." / "02 Design — Schematic to permit set. Transparent pricing." / "03 Build — Nick stays involved. Design changes stay possible." CTA below: "See our full process →" linking to /process. Background: White. Section label: "How We Work"</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">8</div>
+                <div class="section-item-name">Social Proof Band</div>
+              </div>
+              <div class="section-item-desc">Stats strip: "40+ Years in Ann Arbor · 10+ Signature Projects · 1 Designer-Builder · LGBT-Affirming" then 2–3 rotating testimonial quotes with client name. Award badges if applicable (Houzz, GuildQuality). Background: Deep Olive, white text.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">9</div>
+                <div class="section-item-name">Nick Introduction</div>
+              </div>
+              <div class="section-item-desc">Two-column: Nick's portrait (candid, not posed) left · Right: "Meet Nick Durrie" heading + 3 paragraph abbreviated version of his story. Art school → architecture → builder. "I build for the cycles of decades — not fashion." Link: "Our full story →" → /about. Background: Parchment.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">10</div>
+                <div class="section-item-name">CTA Section</div>
+              </div>
+              <div class="section-item-desc">Full-bleed dark section (Charcoal). Large Cormorant Garamond headline: "Ready to begin?" Subtext: "The initial conversation is free. We'll find out if we're a good fit." Two buttons: "Schedule a Consultation" (primary, harvest green) + "734-249-9882" (secondary, outline). Background image: subtle textured material at low opacity.</div>
+              <div class="section-item-tags"><span class="site-tag tag-cta">Primary CTA of entire page</span></div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header">
+                <div class="section-item-num">11</div>
+                <div class="section-item-name">Footer</div>
+              </div>
+              <div class="section-item-desc">4-column: Brand (logo + 1 line description) · Navigation (all pages) · Contact (address, phone, email) · Social (Facebook, Instagram). Bottom bar: Copyright 2026 + Privacy Policy link. Background: Deep Olive. Text: Limestone/white.</div>
+            </div>
+          </div>
+        </div>
+        <div class="blueprint-sidebar">
+          <div class="sidebar-block">
+            <div class="sidebar-block-title">Images Required</div>
+            <ul>
+              <li>Hero Image 1: Manor Drive exterior</li>
+              <li>Hero Image 2: Kitchen interior (best available)</li>
+              <li>Hero Image 3: Small World Coffee interior</li>
+              <li>Hero Image 4: Bath or detail close-up</li>
+              <li>Nick Durrie candid portrait</li>
+              <li>Material detail / texture image (for philosophy section)</li>
+            </ul>
+          </div>
+          <div class="sidebar-block">
+            <div class="sidebar-block-title">Copy Needed</div>
+            <ul>
+              <li>3–4 client testimonials with full names</li>
+              <li>Nick's updated bio paragraph</li>
+              <li>Services descriptions (2 sentences each)</li>
+              <li>Process 3-step copy</li>
+            </ul>
+          </div>
+          <div class="sidebar-block">
+            <div class="sidebar-block-title">SEO</div>
+            <div class="sidebar-seo-kw">
+              <span class="kw-tag">design build ann arbor</span>
+              <span class="kw-tag">home remodeling ann arbor</span>
+              <span class="kw-tag">ann arbor contractor</span>
+              <span class="kw-tag">oak leaf design build</span>
+            </div>
+          </div>
+          <div class="sidebar-cta">Primary CTA:<br>Schedule a Consultation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORK -->
+    <div class="blueprint">
+      <div class="blueprint-header">
+        <div class="blueprint-page-num">02</div>
+        <div>
+          <div class="blueprint-page-name">Work — Portfolio</div>
+          <div style="font-size:12px; color:rgba(232,224,208,0.5); margin-top:4px;">Builds desire · Demonstrates range · Converts browsers to believers</div>
+        </div>
+        <div class="blueprint-route">/work</div>
+      </div>
+      <div class="blueprint-goal"><strong>Goal:</strong> Visitor clicks into at least one project. Project page then drives contact.</div>
+      <div class="blueprint-body">
+        <div class="blueprint-sections">
+          <div class="section-list">
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">1</div><div class="section-item-name">Page Hero</div></div>
+              <div class="section-item-desc">Minimal. "Our Work" in large Cormorant Garamond. Subtext: "10 projects across residential, commercial, and sustainable design." White background, deep olive text. Category filter bar below headline: "All · Residential · Commercial · Kitchen · Addition"</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">2</div><div class="section-item-name">Masonry Project Grid</div></div>
+              <div class="section-item-desc">CSS Grid masonry layout. Mix of portrait and landscape orientations. Hover state: image darkens to 60%, project name + type labels fade in center (white Cormorant Garamond). Filter controls show/hide by category with smooth CSS transition. All 10 projects. Grid re-sorts without page reload.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">3</div><div class="section-item-name">Featured Project Spotlight</div></div>
+              <div class="section-item-desc">Full-bleed card (not in the grid). Manor Drive or Moby's Loft. 3-column layout: large image left (60%) · Right: project title, type, 2 sentences, "View Full Project →" CTA. Background: Charcoal. The "prestige project" slot — use the most impressive work here.</div>
+              <div class="section-item-tags"><span class="site-tag tag-section">Alternates: Manor Drive or Moby's Loft</span></div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">4</div><div class="section-item-name">CTA</div></div>
+              <div class="section-item-desc">"Have a project in mind?" heading + "Schedule a Consultation →" button. Background: Parchment. Keep minimal — the portfolio already did the work.</div>
+            </div>
+          </div>
+        </div>
+        <div class="blueprint-sidebar">
+          <div class="sidebar-block">
+            <div class="sidebar-block-title">Project Naming Convention</div>
+            <ul>
+              <li>Use editorial names (follow existing: "Manor Drive," "Moby's Loft")</li>
+              <li>Small World Coffee — keep exact name (branded)</li>
+              <li>Rename generics: "Home Remodel 1" → "Contemporary Remodel"</li>
+              <li>Add type tags: Residential / Commercial / Kitchen / Addition</li>
+            </ul>
+          </div>
+          <div class="sidebar-block">
+            <div class="sidebar-block-title">SEO</div>
+            <div class="sidebar-seo-kw">
+              <span class="kw-tag">ann arbor remodeling portfolio</span>
+              <span class="kw-tag">custom home ann arbor</span>
+              <span class="kw-tag">kitchen renovation gallery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROCESS -->
+    <div class="blueprint">
+      <div class="blueprint-header">
+        <div class="blueprint-page-num">03</div>
+        <div>
+          <div class="blueprint-page-name">Process</div>
+          <div style="font-size:12px; color:rgba(232,224,208,0.5); margin-top:4px;">Eliminates fear · Educates prospects · Converts anxious browsers to confident leads</div>
+        </div>
+        <div class="blueprint-route">/process</div>
+      </div>
+      <div class="blueprint-goal"><strong>Goal:</strong> Visitor understands exactly what happens and what it costs at each phase. Leaves ready to call. This page has Oak Leaf's greatest differentiator: radical price transparency.</div>
+      <div class="blueprint-body">
+        <div class="blueprint-sections">
+          <div class="section-list">
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">1</div><div class="section-item-name">Page Hero</div></div>
+              <div class="section-item-desc">"What to Expect" headline. Subtext: "We aim to communicate well right from the start. Here's exactly what happens and what it costs at each phase." Site photography on right half. Background: White left, image right (split layout).</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">2–6</div><div class="section-item-name">5 Process Phases (Step Cards)</div></div>
+              <div class="section-item-desc">Each phase gets its own full-width card with: Phase number (large Cormorant numeral) · Phase name · Cost badge · Timeline note · Full description from existing copy (expanded) · What you receive at end of phase. Alternating white/parchment backgrounds. Phases: Initiation (free) → Schematic ($500) → Design Development ($1,500–$2,500) → Permit Set ($1,500) → Construction (⅓ down).</div>
+              <div class="section-item-tags"><span class="site-tag tag-section">GSAP scroll-reveal on each card</span></div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">7</div><div class="section-item-name">FAQ Section</div></div>
+              <div class="section-item-desc">Accordion-style. 8 questions: "How long does a kitchen remodel take?" / "Can I live in my house during construction?" / "Do you do commercial projects?" / "Are you licensed and insured?" / "What areas do you serve?" / "Do I need to have a design before I call?" / "What makes you different from a general contractor?" / "How do you handle unexpected costs?"</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">8</div><div class="section-item-name">Process Testimonial</div></div>
+              <div class="section-item-desc">One extended client testimonial specifically about the process being smooth. Dark olive background, white quote text in Cormorant Garamond italic. Client full name + project type. This is the final trust-builder before the CTA.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">9</div><div class="section-item-name">CTA</div></div>
+              <div class="section-item-desc">"Begin the conversation" heading. "The initial conversation costs nothing. We'll explain everything and find out if we're a good fit." Primary: "Schedule a Consultation" button. Secondary: phone number. Background: Parchment.</div>
+            </div>
+          </div>
+        </div>
+        <div class="blueprint-sidebar">
+          <div class="sidebar-block">
+            <div class="sidebar-block-title">Copy Source</div>
+            <ul>
+              <li>Existing process text from current site is excellent — expand it, don't replace</li>
+              <li>Add specific timelines to each phase</li>
+              <li>Add "what you receive" deliverable list to each phase</li>
+              <li>FAQ answers: Nick should write personally</li>
+            </ul>
+          </div>
+          <div class="sidebar-block">
+            <div class="sidebar-block-title">Unique Differentiator</div>
+            <ul>
+              <li>Publishing exact fee ranges is radical in this industry</li>
+              <li>No competitor does this — it builds immediate trust</li>
+              <li>Educated Ann Arbor clients specifically value this transparency</li>
+            </ul>
+          </div>
+          <div class="sidebar-block">
+            <div class="sidebar-block-title">SEO</div>
+            <div class="sidebar-seo-kw">
+              <span class="kw-tag">design build process ann arbor</span>
+              <span class="kw-tag">remodeling cost ann arbor</span>
+              <span class="kw-tag">how much does kitchen remodel cost</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="blueprint">
+      <div class="blueprint-header">
+        <div class="blueprint-page-num">04</div>
+        <div>
+          <div class="blueprint-page-name">About</div>
+          <div style="font-size:12px; color:rgba(232,224,208,0.5); margin-top:4px;">Nick's story · Design philosophy · Values · Community</div>
+        </div>
+        <div class="blueprint-route">/about</div>
+      </div>
+      <div class="blueprint-goal"><strong>Goal:</strong> Visitor feels emotional alignment — "these are my people, this is the person I want building my home."</div>
+      <div class="blueprint-body">
+        <div class="blueprint-sections">
+          <div class="section-list">
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">1</div><div class="section-item-name">Page Hero</div></div>
+              <div class="section-item-desc">Full-bleed Nick Durrie photo — candid, on-site or in his studio. NOT posed contractor stock look. Headline overlay: "Designer. Builder. Ann Arborite since 1984." in white Cormorant Garamond. Charcoal gradient from bottom.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">2</div><div class="section-item-name">Nick's Story (Full)</div></div>
+              <div class="section-item-desc">Two-column: smaller portrait left · Full narrative right. Art school → change of direction → architecture → building. Lived in Brasil, Australia, Italy — how it shaped his view of impermanence and decades-scale thinking. His family in their 925 sq ft house. "I build for the cycles of decades — not fashion." — This section is the heart of the brand. It earns trust no competitor can replicate.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">3</div><div class="section-item-name">4 Design Principles</div></div>
+              <div class="section-item-desc">4-column grid. Each principle: number + title + 2-sentence explanation. Principles: "Build for Decades, Not Fashion" / "Both Sides of the Wall" (designer+builder advantage) / "Reuse First" (sustainability ethic) / "Radical Honesty" (pricing, communication, process). Parchment background. Deep olive text. Cormorant numerals.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">4</div><div class="section-item-name">Sustainability Section</div></div>
+              <div class="section-item-desc">Deep olive background, limestone/white text. Full-width. Headline: "Reduce. Reuse. Rebuild." Body: description of waste reduction philosophy, natural materials, adapting what exists over adding new space. This is not performative — it's been their practice since before it was trendy. Photography: material detail, demolition/salvage, reclaimed wood.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">5</div><div class="section-item-name">LGBT-Affirming Statement</div></div>
+              <div class="section-item-desc">A tasteful, explicit paragraph: "We are a proudly LGBT-affirming firm. Our clients are as diverse as Ann Arbor itself, and we build every space with the same care regardless of how you live or who you love." Not a banner — a statement of genuine values. Can include the original language from the current site (expanded). Background: White or Parchment. Not a separate section — integrated into About flow.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">6</div><div class="section-item-name">Ann Arbor Roots</div></div>
+              <div class="section-item-desc">"Home since 1984." Nick's connection to the city — the neighborhoods, the culture, the building cycles. The community of clients. A map or neighborhood illustration. This grounds Oak Leaf as a local institution, not a transactional contractor.</div>
+            </div>
+            <div class="section-item">
+              <div class="section-item-header"><div class="section-item-num">7</div><div class="section-item-name">CTA</div></div>
+              <div class="section-item-desc">"Talk to Nick." Headline. "Every project starts with a conversation. No charge, no pressure." Button: "Schedule a Consultation →" and phone number. Background: Deep Olive, white text.</div>
+            </div>
+          </div>
+        </div>
+        <div class="blueprint-sidebar">
+          <div class="sidebar-block">
+            <div class="sidebar-block-title">Photography Needed</div>
+            <ul>
+              <li>Nick Durrie — candid on-site portrait (priority 1)</li>
+              <li>Nick at drawing table / studio if available</li>
+              <li>Material detail / reclaimed wood / natural stone</li>
+              <li>Ann Arbor neighborhood streetscape</li>
+            </ul>
+          </div>
+          <div class="sidebar-block">
+            <div class="sidebar-block-title">Note on Tone</div>
+            <ul>
+              <li>Nick writes like an architect who has read widely — preserve this voice</li>
+              <li>Do not replace with generic marketing copy</li>
+              <li>Expand his existing bio — don't rewrite it</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /blueprints -->
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CHAPTER 5 — ANIMATION LIBRARY
+══════════════════════════════════════════════════════ -->
+<div class="chapter" id="animations">
+  <div class="chapter-header">
+    <div class="chapter-num">05</div>
+    <div>
+      <div class="chapter-title">Animation Library</div>
+      <div class="chapter-sub">GSAP + ScrollTrigger specs for every animated element</div>
+    </div>
+  </div>
+
+  <table class="gsap-table">
+    <thead>
+      <tr>
+        <th>Element</th>
+        <th>Trigger</th>
+        <th>Animation</th>
+        <th>GSAP Code Reference</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hero Images</td>
+        <td>Scroll position %</td>
+        <td>Cross-fade + horizontal parallax drift</td>
+        <td><span class="gsap-code">gsap.to(img, { opacity: 1, x: '5%', scrollTrigger: {scrub: 1} })</span></td>
+        <td>4 images, 25% intervals. Smooth scrub=1.</td>
+      </tr>
+      <tr>
+        <td>Hero Text</td>
+        <td>Page load</td>
+        <td>Fade in + letter-spacing expand (0.02em→0.05em)</td>
+        <td><span class="gsap-code">gsap.from('.hero-text', { opacity: 0, letterSpacing: '0.02em', duration: 1.2 })</span></td>
+        <td>800ms delay after page load. Once only.</td>
+      </tr>
+      <tr>
+        <td>Section Headlines</td>
+        <td>Scroll enter (80% from bottom)</td>
+        <td>translateY(30px)→0 + opacity 0→1</td>
+        <td><span class="gsap-code">gsap.from('.section-h', { y: 30, opacity: 0, duration: 0.8, scrollTrigger })</span></td>
+        <td>Applied to all H2 elements sitewide.</td>
+      </tr>
+      <tr>
+        <td>Body Text Paragraphs</td>
+        <td>Scroll enter</td>
+        <td>opacity 0→1, 200ms delay after headline</td>
+        <td><span class="gsap-code">gsap.from('.body-p', { opacity: 0, duration: 0.7, delay: 0.2 })</span></td>
+        <td>Subtle — text should not feel like it's "performing."</td>
+      </tr>
+      <tr>
+        <td>Project Cards (grid)</td>
+        <td>Scroll enter</td>
+        <td>Staggered: scale 0.96→1 + opacity 0→1, 80ms between</td>
+        <td><span class="gsap-code">gsap.from('.project-card', { scale: 0.96, opacity: 0, stagger: 0.08 })</span></td>
+        <td>Grid reveal feels like cards "landing."</td>
+      </tr>
+      <tr>
+        <td>Project Card Hover</td>
+        <td>mouseenter</td>
+        <td>Image scale 1→1.05 (CSS transform), overlay opacity 0→1</td>
+        <td><span class="gsap-code">CSS: transition: transform 0.4s cubic-bezier(0.4,0,0.2,1)</span></td>
+        <td>Use CSS not GSAP for hover — better performance.</td>
+      </tr>
+      <tr>
+        <td>Process Phase Cards</td>
+        <td>Scroll enter</td>
+        <td>translateX(-20px)→0 + opacity 0→1 (left-to-right feel)</td>
+        <td><span class="gsap-code">gsap.from('.process-card', { x: -20, opacity: 0, stagger: 0.15 })</span></td>
+        <td>Feels like process steps advancing forward.</td>
+      </tr>
+      <tr>
+        <td>Stat Counter Numbers</td>
+        <td>Scroll enter</td>
+        <td>Count-up: 0→40 (for "40+ years"), duration 1.5s</td>
+        <td><span class="gsap-code">gsap.to(counter, { textContent: 40, snap: 1, duration: 1.5 })</span></td>
+        <td>Use on homepage stats strip only.</td>
+      </tr>
+      <tr>
+        <td>Nav Background</td>
+        <td>Scroll past hero</td>
+        <td>background transparent→white, logo color change</td>
+        <td><span class="gsap-code">ScrollTrigger on hero end, CSS class toggle</span></td>
+        <td>Smooth 300ms CSS transition.</td>
+      </tr>
+      <tr>
+        <td>CTA Button Hover</td>
+        <td>mouseenter</td>
+        <td>Background fills from left (sliding door)</td>
+        <td><span class="gsap-code">CSS ::before with scaleX(0)→scaleX(1) transform-origin: left</span></td>
+        <td>Applies to all primary CTA buttons sitewide.</td>
+      </tr>
+      <tr>
+        <td>Philosophy Section Image</td>
+        <td>Scroll enter</td>
+        <td>scale 1.1→1 (reveals as you enter) + opacity 0→1</td>
+        <td><span class="gsap-code">gsap.from('.philosophy-img', { scale: 1.1, opacity: 0, duration: 1.2 })</span></td>
+        <td>Slow reveal = premium feel. Don't rush it.</td>
+      </tr>
+      <tr>
+        <td>FAQ Accordion</td>
+        <td>Click</td>
+        <td>Height 0→auto, chevron rotates 0→180deg</td>
+        <td><span class="gsap-code">gsap.to('.faq-answer', { height: 'auto', duration: 0.4, ease: 'power2.out' })</span></td>
+        <td>GSAP needed for height: auto animation (CSS can't do this).</td>
+      </tr>
+      <tr>
+        <td>Marquee Strip (Work page)</td>
+        <td>Auto (infinite loop)</td>
+        <td>Translate X from 0 to -50% (duplicated content), pauses on hover</td>
+        <td><span class="gsap-code">gsap.to('.marquee-inner', { x: '-50%', repeat: -1, ease: 'none', duration: 30 })</span></td>
+        <td>duration=30 for slow, elegant speed. Pause: marquee.pause() on hover.</td>
+      </tr>
+      <tr>
+        <td>All Animations</td>
+        <td>prefers-reduced-motion</td>
+        <td>All animations disabled / instant</td>
+        <td><span class="gsap-code">if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { gsap.globalTimeline.timeScale(0) }</span></td>
+        <td>Required for accessibility compliance (WCAG 2.1 AA).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CHAPTER 6 — SEO MASTER PLAN
+══════════════════════════════════════════════════════ -->
+<div class="chapter" id="seo">
+  <div class="chapter-header">
+    <div class="chapter-num">06</div>
+    <div>
+      <div class="chapter-title">SEO Master Plan</div>
+      <div class="chapter-sub">Page-by-page title tags · Meta descriptions · Keywords · Schema markup</div>
+    </div>
+  </div>
+
+  <div class="seo-grid">
+    <div class="seo-page-card">
+      <div class="seo-page-name">/ — Home</div>
+      <div class="seo-row"><div class="seo-label">Title</div><div class="seo-value">Oak Leaf Design Build | Ann Arbor's Design-Forward Construction Studio</div></div>
+      <div class="seo-row"><div class="seo-label">Meta</div><div class="seo-value">Ann Arbor design-build firm specializing in residential and commercial remodeling. Designer + builder, one team. 40+ years in Ann Arbor. Call 734-249-9882.</div></div>
+      <div class="seo-row"><div class="seo-label">Keywords</div><div class="seo-value">design build ann arbor, home remodeling ann arbor, construction ann arbor mi, oak leaf design build</div></div>
+      <div class="seo-row"><div class="seo-label">Schema</div><div class="seo-value">LocalBusiness, GeneralContractor — name, address, phone, geo coordinates, openingHours, image</div></div>
+      <div class="seo-row"><div class="seo-label">H1</div><div class="seo-value">Ann Arbor's Design-Forward Construction Studio (one per page)</div></div>
+    </div>
+    <div class="seo-page-card">
+      <div class="seo-page-name">/work — Portfolio</div>
+      <div class="seo-row"><div class="seo-label">Title</div><div class="seo-value">Our Work | Oak Leaf Design Build — Ann Arbor Renovation Portfolio</div></div>
+      <div class="seo-row"><div class="seo-label">Meta</div><div class="seo-value">Browse Oak Leaf's portfolio of residential and commercial design-build projects in Ann Arbor, Michigan. Kitchens, baths, additions, commercial spaces, and more.</div></div>
+      <div class="seo-row"><div class="seo-label">Keywords</div><div class="seo-value">ann arbor remodeling portfolio, kitchen remodel ann arbor, home renovation ann arbor mi</div></div>
+      <div class="seo-row"><div class="seo-label">Schema</div><div class="seo-value">ImageGallery — aggregates project images with alt text</div></div>
+    </div>
+    <div class="seo-page-card">
+      <div class="seo-page-name">/process — Our Process</div>
+      <div class="seo-row"><div class="seo-label">Title</div><div class="seo-value">Our Process | How Oak Leaf Design Build Works — From Sketch to Key</div></div>
+      <div class="seo-row"><div class="seo-label">Meta</div><div class="seo-value">Transparent pricing, clear phases, honest communication. Learn exactly how Oak Leaf's design-build process works — from free initial consultation to construction completion.</div></div>
+      <div class="seo-row"><div class="seo-label">Keywords</div><div class="seo-value">design build process ann arbor, how much does remodeling cost ann arbor, home remodeling timeline ann arbor</div></div>
+      <div class="seo-row"><div class="seo-label">Schema</div><div class="seo-value">HowTo — step-by-step with name, description, cost per step</div></div>
+    </div>
+    <div class="seo-page-card">
+      <div class="seo-page-name">/about — About</div>
+      <div class="seo-row"><div class="seo-label">Title</div><div class="seo-value">About Nick Durrie | Oak Leaf Design Build — Designer & Builder, Ann Arbor</div></div>
+      <div class="seo-row"><div class="seo-label">Meta</div><div class="seo-value">Nick Durrie combines 40+ years of art, architecture, and building in Ann Arbor. Oak Leaf is an LGBT-affirming, sustainability-focused design-build studio.</div></div>
+      <div class="seo-row"><div class="seo-label">Keywords</div><div class="seo-value">oak leaf design build ann arbor, nick durrie architect builder, sustainable remodeling ann arbor, LGBT friendly contractor ann arbor</div></div>
+      <div class="seo-row"><div class="seo-label">Schema</div><div class="seo-value">Person (Nick Durrie) + LocalBusiness — linked entities</div></div>
+    </div>
+    <div class="seo-page-card">
+      <div class="seo-page-name">/services — Services</div>
+      <div class="seo-row"><div class="seo-label">Title</div><div class="seo-value">Services | Kitchen, Bath, Addition & Commercial Remodeling — Ann Arbor MI</div></div>
+      <div class="seo-row"><div class="seo-label">Meta</div><div class="seo-value">Oak Leaf Design Build offers residential remodeling (kitchens, baths, additions) and commercial fit-outs in Ann Arbor and SE Michigan. Sustainable, design-forward construction.</div></div>
+      <div class="seo-row"><div class="seo-label">Keywords</div><div class="seo-value">kitchen remodel ann arbor, bathroom remodel ann arbor, home addition ann arbor, commercial renovation ann arbor</div></div>
+      <div class="seo-row"><div class="seo-label">Schema</div><div class="seo-value">Service (each service) + areaServed + provider</div></div>
+    </div>
+    <div class="seo-page-card">
+      <div class="seo-page-name">/contact — Contact</div>
+      <div class="seo-row"><div class="seo-label">Title</div><div class="seo-value">Contact Oak Leaf Design Build | Schedule a Free Consultation — Ann Arbor</div></div>
+      <div class="seo-row"><div class="seo-label">Meta</div><div class="seo-value">Start your project with a free consultation. Call 734-249-9882 or fill out our form. Oak Leaf Design Build, 1240 Jewett, Ann Arbor, Michigan 48104.</div></div>
+      <div class="seo-row"><div class="seo-label">Keywords</div><div class="seo-value">contact oak leaf design build, free remodeling consultation ann arbor, home renovation quote ann arbor</div></div>
+      <div class="seo-row"><div class="seo-label">Schema</div><div class="seo-value">ContactPage + LocalBusiness with full NAP (Name, Address, Phone)</div></div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top: 32px;">
+    <div class="note-label">Global SEO Requirements</div>
+    <div class="note-text">Every page must have: unique title tag (50–60 chars), unique meta description (150–160 chars), one H1 (unique per page), proper H2/H3 hierarchy, alt text on all images, Open Graph tags (og:title, og:description, og:image), robots.txt, XML sitemap (/sitemap.xml), canonical tags. Schema.org JSON-LD in &lt;head&gt; of each page. Google Business Profile must be updated with same NAP data as website.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CHAPTER 7 — EDITOR NOTES
+══════════════════════════════════════════════════════ -->
+<div class="chapter" id="notes">
+  <div class="chapter-header">
+    <div class="chapter-num">07</div>
+    <div>
+      <div class="chapter-title">Editor Notes & Action Items</div>
+      <div class="chapter-sub">What needs to happen before build begins</div>
+    </div>
+  </div>
+
+  <div class="ds-grid">
+    <div class="ds-card">
+      <div class="ds-card-title">Content You Need to Provide</div>
+      <div class="anim-list">
+        <div class="anim-item">
+          <div class="anim-name">Professional Photography</div>
+          <div class="anim-desc">This is the #1 priority before launch. The current site photography is mixed quality. Need: exterior shots of Manor Drive, kitchen interior (best project), Nick candid portrait, material detail shots. A professional architectural photographer shoot will transform the site.</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Client Testimonials</div>
+          <div class="anim-desc">Collect 4–6 testimonials from past clients. Need: full name, city, project type, quote (2–4 sentences). Can start with email outreach to 10 past clients and use whoever responds.</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Nick's Updated Bio</div>
+          <div class="anim-desc">The existing bio on the current site is excellent raw material. Nick should expand it — particularly the philosophical sections ("build for decades, not fashion") and add a few stories from notable projects. Should be 4–6 paragraphs total for the About page.</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Project Descriptions</div>
+          <div class="anim-desc">Each of the 10 projects needs: 1 headline summary, 2–3 paragraph narrative (what was the challenge, how was it solved, what makes it special). Manor Drive has the Wix mini-site — that content can be adapted.</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">FAQ Answers</div>
+          <div class="anim-desc">8 FAQ answers for the Process page — Nick should write these in his own voice. The goal is to answer the questions prospects are afraid to ask.</div>
+        </div>
+      </div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-card-title">Design Decisions for Your Review</div>
+      <div class="anim-list">
+        <div class="anim-item">
+          <div class="anim-name">Color Direction — Confirm</div>
+          <div class="anim-desc">The palette shift from current blues (#5AA9CE) to deep olive (#2C3A1E) is the core brand refinement. The blues are generic — the greens are distinctive. Please confirm or redirect this choice before build.</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Hero Headline — Choose One</div>
+          <div class="anim-desc">Option A: "Ann Arbor's Design-Forward Construction Studio" / Option B: "We Build for Decades. Not for Fashion." / Option C: "From the Drawing Board to the Final Nail — One Mind, One Vision." Which resonates most with how Nick sees the brand?</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Hero Animation Intensity</div>
+          <div class="anim-desc">The hero is a 3D scroll-driven construction journey (house &rarr; blueprint &rarr; construction site &rarr; finished reveal + camera push-in) built with /image-generator + /3d-animation-creator in Phase 2. Decisions to confirm: (1) Script font for stage labels &mdash; Pinyon Script vs Great Vibes vs Corinthia, (2) Final label copy for each of the 5 stages, (3) Lukas will provide a reference video that defines the 3D render style and camera angles before build begins.</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Primary CTA Label</div>
+          <div class="anim-desc">Recommend: "Schedule a Consultation" (specific, low-friction, sets expectation). Alternatives: "Start a Conversation" (even lower friction, less clinical) or "Book a Free Call" (Meadowlark-style). Which fits the brand voice?</div>
+        </div>
+        <div class="anim-item">
+          <div class="anim-name">Existing Logo — Modernize or Keep?</div>
+          <div class="anim-desc">The current reversed oak leaf wordmark is functional but dated (the BenchNine font is very 2014). Options: (1) keep exactly as-is for brand continuity, (2) redraw with Cormorant Garamond for consistency with the new type system, (3) commission new logo. Recommend option 2 as minimum — no new logo needed but font update would modernize significantly.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <div class="status-item"><div class="status-dot pending"></div> Pending: Photography shoot</div>
+  <div class="status-item"><div class="status-dot pending"></div> Pending: Client testimonials</div>
+  <div class="status-item"><div class="status-dot needs-content"></div> Needs approval: Color direction</div>
+  <div class="status-item"><div class="status-dot needs-content"></div> Needs approval: Hero headline choice</div>
+  <div class="status-item"><div class="status-dot needs-content"></div> Needs approval: Full sitemap (this document)</div>
+  <div class="status-item"><div class="status-dot review"></div> Ready: Competitor analysis complete</div>
+  <div class="status-item"><div class="status-dot review"></div> Ready: Design system defined</div>
+  <div class="status-item"><div class="status-dot review"></div> Ready: Animation specs written</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Work | Oak Leaf Design Build — Ann Arbor Renovation Portfolio</title>
+  <meta name="description" content="Browse Oak Leaf's portfolio of residential and commercial design-build projects in Ann Arbor, Michigan." />
+  <meta property="og:title" content="Our Work | Oak Leaf Design Build" />
+  <meta property="og:description" content="Projects across residential, commercial, and kitchen design. Ann Arbor, Michigan." />
+  <link rel="canonical" href="https://oakleafdesignbuild.com/work.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+
+  <style>
+    /* ── Work page ─────────────────────────────────────────── */
+
+    .wk-hero {
+      background: var(--parchment);
+      padding: 90px 40px 56px;
+      text-align: center;
+    }
+    .wk-hero-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 20px;
+    }
+    .wk-hero-title {
+      font-family: var(--font-sans);
+      font-size: clamp(26px, 3.8vw, 54px);
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    /* ── Filter bar ─────────────────────────────────────────── */
+    .wk-filter {
+      background: var(--parchment);
+      position: sticky;
+      top: 64px;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 16px 40px;
+      border-bottom: 1px solid rgba(42,42,36,0.1);
+    }
+    .wk-filter-pills {
+      display: inline-flex;
+      background: rgba(42,42,36,0.07);
+      padding: 5px;
+      gap: 2px;
+    }
+    .wk-pill {
+      padding: 11px 28px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(42,42,36,0.5);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+    .wk-pill:hover  { color: var(--ink); }
+    .wk-pill.active { background: var(--white); color: var(--ink); }
+
+    /* ── Grid ───────────────────────────────────────────────── */
+    .wk-grid-section {
+      background: var(--parchment);
+      padding: 48px 40px 80px;
+    }
+    .wk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px 20px;
+    }
+
+    /* ── Card base ── */
+    .wk-card {
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Parchment curtain reveal */
+    .wk-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--parchment);
+      transform: translateY(0%);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .wk-card.wk-in::after  { transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
+    .wk-card.wk-shown::after { transform: translateY(-100%); }
+    .wk-card.wk-hidden { display: none; }
+
+    /* ── Image container ── */
+    .wk-card-img {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--deep-olive);
+      position: relative;
+    }
+    .wk-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wk-card:hover .wk-card-img img { transform: scale(1.04); }
+
+    /* Light image overlay on hover */
+    .wk-card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 26, 16, 0.22);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .wk-card:hover .wk-card-img::after { opacity: 1; }
+
+    /* ── Hover label ── */
+    .wk-card-hover {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      width: 50%;
+      max-width: 280px;
+      min-height: 72px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      background: rgba(91, 100, 74, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2;
+    }
+    .wk-card:hover .wk-card-hover {
+      clip-path: inset(0% 0 0 0);
+    }
+
+    .wk-card-hover-text { flex: 1; min-width: 0; }
+
+    .wk-card-hover-logo {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      max-width: 28px;
+      object-fit: contain;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .wk-card-hover-name {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 400;
+      font-style: italic;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wk-card-hover-cat {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .wk-card-meta {
+      padding: 12px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .wk-card-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .wk-card-cat {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    /* ── CTA ────────────────────────────────────────────────── */
+    .wk-cta {
+      background: var(--charcoal);
+      padding: 100px 40px;
+      text-align: center;
+    }
+    .wk-cta-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 300;
+      color: var(--limestone);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .wk-cta-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.45);
+      max-width: 460px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+      font-family: var(--font-sans);
+      font-weight: 300;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .wk-grid { grid-template-columns: repeat(2, 1fr); }
+      .wk-grid-section { padding: 40px 24px 80px; }
+      .wk-filter { padding: 14px 24px; }
+    }
+    @media (max-width: 600px) {
+      .wk-hero { padding: 100px 24px 28px; }
+      .wk-grid { grid-template-columns: 1fr; gap: 28px; }
+      .wk-pill { padding: 10px 16px; font-size: 11px; }
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav nav-transparent" aria-label="Main navigation">
+  <a href="index.html" class="nav-logo" aria-label="Oak Leaf Design Build — Home">
+    <div class="nav-logo-mark">
+      <img src="assets/oakleaf_rev.png" alt="" aria-hidden="true">
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Oak Leaf</span>
+      <span class="nav-logo-sub">Design Build</span>
+    </div>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="work.html" class="nav-link">Work</a></li>
+    <li><a href="process.html" class="nav-link">Process</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="services.html" class="nav-link">Services</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:7342499882" class="nav-phone">734-249-9882</a>
+    <a href="contact.html" class="btn btn-primary" style="padding: 12px 24px; font-size: 12px;">
+      <span class="btn-text">Schedule a Consult</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-mobile" role="dialog" aria-label="Mobile navigation">
+  <nav class="nav-mobile-links">
+    <a href="work.html" class="nav-mobile-link">Work</a>
+    <a href="process.html" class="nav-mobile-link">Process</a>
+    <a href="about.html" class="nav-mobile-link">About</a>
+    <a href="services.html" class="nav-mobile-link">Services</a>
+    <a href="contact.html" class="nav-mobile-link">Contact</a>
+  </nav>
+  <div class="nav-mobile-contact">
+    <a href="tel:7342499882" style="display:block;color:inherit;">734-249-9882</a>
+    <span style="color:rgba(139,115,85,0.6);">1240 Jewett, Ann Arbor, MI</span>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="wk-hero">
+  <div class="wk-hero-eyebrow">Portfolio · Ann Arbor, Michigan</div>
+  <h1 class="wk-hero-title">From the First<br>Sketch to the<br>Final Nail.</h1>
+</section>
+
+<!-- Filter bar (sticky) -->
+<div class="wk-filter" role="navigation" aria-label="Project filter">
+  <div class="wk-filter-pills">
+    <button class="wk-pill" data-filter="residential">Residential</button>
+    <button class="wk-pill" data-filter="commercial">Commercial</button>
+    <button class="wk-pill" data-filter="kitchen">Kitchen</button>
+  </div>
+</div>
+
+<!-- Project Grid -->
+<section class="wk-grid-section" aria-labelledby="wk-grid-heading">
+  <h2 id="wk-grid-heading" class="sr-only">All Projects</h2>
+  <div class="wk-grid" id="wk-grid">
+
+    <a href="contact.html" class="wk-card" data-category="residential">
+      <div class="wk-card-img">
+        <img src="assets/ManorDrive.jpg" alt="Manor Drive interior">
+        <div class="wk-card-hover">
+
+          <div class="wk-card-hover-text">
+            <div class="wk-card-hover-name">Manor Drive</div>
+            <div class="wk-card-hover-cat">Residential</div>
+          </div>
+          <img src="assets/OakleafWork-removebg-preview.png" class="wk-card-hover-logo" alt="">
+        </div>
+      </div>
+      <div class="wk-card-meta"><span class="wk-card-name">Manor Drive</span><span class="wk-card-cat">Residential</span></div>
+    </a>
+
+    <a href="contact.html" class="wk-card" data-category="commercial">
+      <div class="wk-card-img">
+        <img src="assets/SmallWorld.jpg" alt="Small World Coffee interior">
+        <div class="wk-card-hover">
+          <div class="wk-card-hover-text">
+            <div class="wk-card-hover-name">Small World Coffee</div>
+            <div class="wk-card-hover-cat">Commercial</div>
+          </div>
+          <img src="assets/OakleafWork-removebg-preview.png" class="wk-card-hover-logo" alt="">
+        </div>
+      </div>
+      <div class="wk-card-meta"><span class="wk-card-name">Small World Coffee</span><span class="wk-card-cat">Commercial</span></div>
+    </a>
+
+    <a href="contact.html" class="wk-card" data-category="commercial">
+      <div class="wk-card-img">
+        <img src="assets/MobysLoft.jpg" alt="Moby's Loft interior">
+        <div class="wk-card-hover">
+          <div class="wk-card-hover-text">
+            <div class="wk-card-hover-name">Moby's Loft</div>
+            <div class="wk-card-hover-cat">Commercial</div>
+          </div>
+          <img src="assets/OakleafWork-removebg-preview.png" class="wk-card-hover-logo" alt="">
+        </div>
+      </div>
+      <div class="wk-card-meta"><span class="wk-card-name">Moby's Loft</span><span class="wk-card-cat">Commercial</span></div>
+    </a>
+
+    <a href="contact.html" class="wk-card" data-category="residential">
+      <div class="wk-card-img">
+        <img src="assets/Sheehan.jpg" alt="Sheehan Residence interior">
+        <div class="wk-card-hover">
+          <div class="wk-card-hover-text">
+            <div class="wk-card-hover-name">Sheehan Residence</div>
+            <div class="wk-card-hover-cat">Residential</div>
+          </div>
+          <img src="assets/OakleafWork-removebg-preview.png" class="wk-card-hover-logo" alt="">
+        </div>
+      </div>
+      <div class="wk-card-meta"><span class="wk-card-name">Sheehan Residence</span><span class="wk-card-cat">Residential</span></div>
+    </a>
+
+    <a href="contact.html" class="wk-card" data-category="residential">
+      <div class="wk-card-img">
+        <img src="assets/MidCenturyReboot.jpg" alt="Mid Century Reboot interior">
+        <div class="wk-card-hover">
+          <div class="wk-card-hover-text">
+            <div class="wk-card-hover-name">Mid Century Reboot</div>
+            <div class="wk-card-hover-cat">Residential</div>
+          </div>
+          <img src="assets/OakleafWork-removebg-preview.png" class="wk-card-hover-logo" alt="">
+        </div>
+      </div>
+      <div class="wk-card-meta"><span class="wk-card-name">Mid Century Reboot</span><span class="wk-card-cat">Residential</span></div>
+    </a>
+
+    <a href="contact.html" class="wk-card" data-category="commercial">
+      <div class="wk-card-img">
+        <img src="assets/SICTransit.jpg" alt="Sic Transit interior">
+        <div class="wk-card-hover">
+          <div class="wk-card-hover-text">
+            <div class="wk-card-hover-name">Sic Transit</div>
+            <div class="wk-card-hover-cat">Commercial</div>
+          </div>
+          <img src="assets/OakleafWork-removebg-preview.png" class="wk-card-hover-logo" alt="">
+        </div>
+      </div>
+      <div class="wk-card-meta"><span class="wk-card-name">Sic Transit</span><span class="wk-card-cat">Commercial</span></div>
+    </a>
+
+    <a href="contact.html" class="wk-card" data-category="residential">
+      <div class="wk-card-img">
+        <img src="assets/ContemporaryRemodel.jpg" alt="Contemporary Remodel interior">
+        <div class="wk-card-hover">
+          <div class="wk-card-hover-text">
+            <div class="wk-card-hover-name">Contemporary Remodel</div>
+            <div class="wk-card-hover-cat">Residential</div>
+          </div>
+          <img src="assets/OakleafWork-removebg-preview.png" class="wk-card-hover-logo" alt="">
+        </div>
+      </div>
+      <div class="wk-card-meta"><span class="wk-card-name">Contemporary Remodel</span><span class="wk-card-cat">Residential</span></div>
+    </a>
+
+    <a href="contact.html" class="wk-card" data-category="residential">
+      <div class="wk-card-img">
+        <img src="assets/FarmHouse.jpg" alt="Farm House interior">
+        <div class="wk-card-hover">
+          <div class="wk-card-hover-text">
+            <div class="wk-card-hover-name">Farm House</div>
+            <div class="wk-card-hover-cat">Residential</div>
+          </div>
+          <img src="assets/OakleafWork-removebg-preview.png" class="wk-card-hover-logo" alt="">
+        </div>
+      </div>
+      <div class="wk-card-meta"><span class="wk-card-name">Farm House</span><span class="wk-card-cat">Residential</span></div>
+    </a>
+
+    <a href="contact.html" class="wk-card" data-category="residential">
+      <div class="wk-card-img">
+        <img src="assets/YvetotVacationRental.jpg" alt="Yvetot Vacation Rental interior">
+        <div class="wk-card-hover">
+          <div class="wk-card-hover-text">
+            <div class="wk-card-hover-name">Yvetot Vacation Rental</div>
+            <div class="wk-card-hover-cat">Residential</div>
+          </div>
+          <img src="assets/OakleafWork-removebg-preview.png" class="wk-card-hover-logo" alt="">
+        </div>
+      </div>
+      <div class="wk-card-meta"><span class="wk-card-name">Yvetot Vacation Rental</span><span class="wk-card-cat">Residential</span></div>
+    </a>
+
+    <a href="contact.html" class="wk-card" data-category="kitchen">
+      <div class="wk-card-img">
+        <img src="assets/KitchenProject.jpg" alt="Kitchen Project interior">
+        <div class="wk-card-hover">
+          <div class="wk-card-hover-text">
+            <div class="wk-card-hover-name">Kitchen Project</div>
+            <div class="wk-card-hover-cat">Kitchen</div>
+          </div>
+          <img src="assets/OakleafWork-removebg-preview.png" class="wk-card-hover-logo" alt="">
+        </div>
+      </div>
+      <div class="wk-card-meta"><span class="wk-card-name">Kitchen Project</span><span class="wk-card-cat">Kitchen</span></div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="wk-cta" aria-labelledby="wk-cta-heading">
+  <h2 id="wk-cta-heading" class="wk-cta-title">Have a project in mind?</h2>
+  <p class="wk-cta-sub">The initial conversation costs nothing. Bring your ideas or your questions. We'll figure out together if we're a good fit.</p>
+  <a href="contact.html" class="btn btn-primary">
+    <span class="btn-text">Schedule a Consultation</span>
+    <span class="btn-arrow" aria-hidden="true">&#8594;</span>
+  </a>
+</section>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-logo">
+          <div style="width:28px;height:28px;flex-shrink:0;">
+            <img src="assets/oakleaf_rev.png" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;">
+          </div>
+          <span class="footer-logo-name">Oak Leaf Design Build</span>
+        </div>
+        <p class="footer-brand-desc">Ann Arbor's design-forward construction studio. Building for decades, not for fashion.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <nav class="footer-links">
+          <a href="work.html" class="footer-link">Our Work</a>
+          <a href="process.html" class="footer-link">Process</a>
+          <a href="about.html" class="footer-link">About Nick</a>
+          <a href="services.html" class="footer-link">Services</a>
+          <a href="contact.html" class="footer-link">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <nav class="footer-links">
+          <a href="services.html#residential" class="footer-link">Residential</a>
+          <a href="services.html#commercial" class="footer-link">Commercial</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-label">Phone</span>
+          <a href="tel:7342499882" class="footer-contact-value">734-249-9882</a>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-label">Address</span>
+          <span class="footer-contact-value">1240 Jewett, Ann Arbor, MI 48104</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Oak Leaf Design Build. Ann Arbor, Michigan.</p>
+      <div class="footer-legal">
+        <a href="privacy.html" class="footer-legal-link">Privacy Policy</a>
+        <span class="footer-legal-link" style="cursor:default;">Licensed &amp; Insured</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+<script>
+(function () {
+  var pills = document.querySelectorAll('.wk-pill');
+  var cards = document.querySelectorAll('.wk-card');
+
+  /* Each card fires when it enters the viewport.
+     Delay = column position × 55ms → left-to-right wave per row. */
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        observer.unobserve(entry.target);
+        var col = parseInt(entry.target.dataset.col, 10) || 0;
+        entry.target.classList.add('wk-in');
+        setTimeout(function () { entry.target.classList.add('wk-shown'); }, col * 160);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  function setup(visibleCards) {
+    visibleCards.forEach(function (card, i) {
+      card.dataset.col = i % 3;   /* column 0, 1, or 2 */
+      observer.observe(card);
+    });
+  }
+
+  function reset() {
+    cards.forEach(function (c) {
+      observer.unobserve(c);
+      c.classList.remove('wk-in', 'wk-shown', 'wk-hidden');
+    });
+  }
+
+  /* Initial load */
+  setup(Array.from(cards));
+
+  /* Filter — click active pill again to show all */
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      var wasActive = pill.classList.contains('active');
+      pills.forEach(function (p) { p.classList.remove('active'); });
+
+      reset();
+      if (wasActive) {
+        setup(Array.from(cards));
+      } else {
+        pill.classList.add('active');
+        var filter = pill.dataset.filter;
+        var visible = [];
+        cards.forEach(function (c) {
+          if (c.dataset.category === filter) {
+            visible.push(c);
+          } else {
+            c.classList.add('wk-hidden');
+          }
+        });
+        setup(visible);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
